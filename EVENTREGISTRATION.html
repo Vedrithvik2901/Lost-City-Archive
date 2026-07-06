@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Event Registration</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400&display=swap');
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: radial-gradient(circle, #0c0c14, #1a1a2e);
+      background-image: url('https://static.vecteezy.com/system/resources/previews/038/974/334/non_2x/ai-generated-spooky-old-ruin-in-dark-forest-at-night-generated-by-ai-free-photo.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background-color: #2e2e3e;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-family: 'Cinzel', serif;
+      color: #d4af37;
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    nav a {
+      color: #eee;
+      margin: 0 15px;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    nav a:hover {
+      color: #d4af37;
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      color: black;
+      margin-top: 30px;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 40px auto;
+      background: rgba(12, 12, 20, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+      text-align: left;
+      color: #eee;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      box-shadow: 0 0 8px #d4af37;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .radio-group, .checkbox-group {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .radio-group label, .checkbox-group label {
+      display: flex;
+      align-items: center;
+      font-weight: normal;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      margin-right: 8px;
+      margin-top: 10px;
+      vertical-align: middle;
+    }
+
+    button {
+      margin-top: 20px;
+      background-color: #d4af37;
+      color: #000;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #b89c2e;
+    }
+
+    #success-message {
+      display: none;
+      background-color: rgba(212, 175, 55, 0.1);
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      padding: 15px;
+      margin: 20px auto;
+      width: fit-content;
+      text-align: center;
+      border-radius: 10px;
+      animation: fadeIn 0.8s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(-10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    #otpStatus {
+      color: #d4af37;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    footer {
+      background-color: rgba(10, 10, 20, 0.9);
+      padding: 40px 20px;
+      color: #999;
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-column h3 {
+      font-family: 'Cinzel', serif;
+      color: #d4af37;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-column a:hover {
+      color: #d4af37;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 40px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="Home Page.html"><h1>THE LOST CITY ARCHIVE</h1>
+    </nav>
+    <nav>
+        <a href="Home Page.html">Home</a>
+        <a href="COMMUNITYFORUM.html">Community</a>
+        <a href="Interactive World map.html">Map</a>
+        <a href="homet.html">Articles</a>
+        <a href="About us.html">About</a>
+    </nav>
+</header>
+
+  <h2>Event Registration</h2>
+
+  <form onsubmit="return validateForm()">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name">
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email">
+
+    <label for="phone">Phone Number</label>
+    <input type="text" id="phone" name="phone">
+
+    <label for="age">Age</label>
+    <input type="number" id="age" name="age" min="10" max="120">
+
+    <label>Gender</label>
+    <div class="radio-group">
+      <label><input type="radio" id="male" name="gender" value="Male"> Male</label>
+      <label><input type="radio" id="female" name="gender" value="Female"> Female</label>
+      <label><input type="radio" id="other" name="gender" value="Other"> Other</label>
+    </div>
+
+    <label for="event">Select Event</label>
+    <select id="event" name="event">
+      <option value="">--Please choose an event--</option>
+      <option value="expo">Ancient History Expo</option>
+      <option value="lecture">Lost Cities Lecture</option>
+      <option value="tour">Virtual Archive Tour</option>
+    </select>
+
+    <label>Preferred Contact Method</label>
+    <div class="checkbox-group">
+      <label><input type="checkbox" id="contactEmail" name="contactMethod" value="Email"> Email</label>
+      <label><input type="checkbox" id="contactPhone" name="contactMethod" value="Phone"> Phone</label>
+      <label><input type="checkbox" id="contactSMS" name="contactMethod" value="SMS"> SMS</label>
+    </div>
+
+    <label for="date">Date of Attendance</label>
+    <input type="date" id="date" name="date">
+
+    <label for="comments">Additional Comments</label>
+    <textarea id="comments" name="comments" rows="4"></textarea>
+
+    <label for="otp">OTP Verification</label>
+    <div style="display: flex; gap: 10px;">
+      <input type="text" id="otp" name="otp" placeholder="Enter OTP" maxlength="6">
+      <button type="button" onclick="sendOTP()">Send OTP</button>
+    </div>
+    <p id="otpStatus"></p>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <div id="success-message">🎉 Registration successful! See you at the event!</div>
+
+  <footer>
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>The Lost City Archive</h3>
+            <p>Dedicated to preserving the memory and knowledge of ancient lost cities and civilizations around the world.</p>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="Home Page.html">Home</a></li>
+                <li><a href="#">Explore</a></li>
+                <li><a href="About Us.html">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="#">Research Papers</a></li>
+                <li><a href="#">Educational Materials</a></li>
+                <li><a href="#">Bibliography</a></li>
+                <li><a href="#">Image Gallery</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Connect</h3>
+            <ul>
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">Twitter</a></li>
+                <li><a href="#">YouTube</a></li>
+                <li><a href="#">Facebook</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2025 The Lost City Archive. All rights reserved.</p>
+    </div>
+</footer>
+
+  <script>
+    let generatedOTP = '';
+
+    function sendOTP() {
+      generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+      document.getElementById('otpStatus').innerText = "✅ OTP sent: " + generatedOTP + " (demo)";
+      document.getElementById('otpStatus').style.opacity = 1;
+    }
+
+    function validateForm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const event = document.getElementById('event').value;
+      const age = document.getElementById('age').value.trim();
+      const otp = document.getElementById('otp').value.trim();
+
+      if (!name || !email || !phone || !age || event === '') {
+        alert("Please fill in all required fields.");
+        return false;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address.");
+        return false;
+      }
+
+      const phonePattern = /^\d{10}$/;
+      if (!phonePattern.test(phone)) {
+        alert("Please enter a valid 10-digit phone number.");
+        return false;
+      }
+
+      if (otp !== generatedOTP) {
+        alert("Invalid OTP. Please verify.");
+        return false;
+      }
+
+      const successDiv = document.getElementById("success-message");
+      successDiv.style.display = "block";
+      successDiv.scrollIntoView({ behavior: "smooth" });
+
+      document.querySelector("form").reset();
+      document.getElementById("otpStatus").innerText = '';
+      generatedOTP = '';
+
+      return false; // Prevent actual submission
+    }
+  </script>
+</body>
+</html>

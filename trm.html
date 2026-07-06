@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Civilizations | Historical Figures</title>
+    <style>
+        /* ===== CORE STYLES ===== */
+        :root {
+            --ancient: #121236;
+            --terra: #5D3E8C;
+            --sandstone: #E0E3F4;
+            --clay: #7B68EE;
+            --stone: #C0C0C0;
+            --amber: #967BB6;
+            --gold: #FEFCD7;
+            --text-light: #E0E3F4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background-color: #0F0F2D;
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            background: 
+                linear-gradient(rgba(10, 10, 40, 0.6), 
+                rgba(10, 10, 40, 0.8)),
+                url('/api/placeholder/1200/800') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-attachment: fixed;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to top, #0F0F2D, transparent);
+        }
+
+        .hero-content {
+            color: white;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 5.5rem;
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+
+        .hero-subtitle {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-subtitle::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--stone);
+        }
+
+        .hero-desc {
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin-top: 2rem;
+            padding-left: 2rem;
+            border-left: 4px solid var(--stone);
+        }
+
+        /* ===== INTRODUCTION SECTION ===== */
+        .intro-section {
+            padding: 6rem 0 3rem;
+            position: relative;
+            background: #0F0F2D;
+            margin-top: -5rem;
+            z-index: 3;
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .intro-text {
+            padding-right: 2rem;
+        }
+
+        .intro-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--sandstone);
+        }
+
+        .intro-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border-radius: 5px;
+        }
+
+        /* ===== HISTORICAL FIGURES SECTION ===== */
+        .figures-section {
+            padding: 10rem 0;
+            position: relative;
+            background: var(--ancient);
+            color: white;
+            clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+            margin-top: 3rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 700px;
+            margin: -3rem auto 5rem;
+            color: var(--sandstone);
+            font-style: italic;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--stone);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .slant-card {
+            background: rgba(30, 30, 60, 0.8);
+            color: var(--text-light);
+            padding: 2.5rem;
+            transform: skewX(-10deg);
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(123, 104, 238, 0.3);
+        }
+
+        .slant-card.atlantis::before {
+            background: var(--stone);
+        }
+
+        .slant-card.maya::before {
+            background: var(--clay);
+        }
+
+        .slant-card.lemuria::before {
+            background: var(--terra);
+        }
+
+        .slant-card.mu::before {
+            background: var(--amber);
+        }
+
+        .slant-card.hyperborea::before {
+            background: var(--gold);
+        }
+
+        .slant-card.aztec::before {
+            background: var(--amber);
+        }
+
+        .slant-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+        }
+
+        .card-content {
+            transform: skewX(10deg);
+            padding: 1rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-category {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--stone);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 300;
+            color: var(--sandstone);
+        }
+
+        .card-desc {
+            margin-bottom: 2rem;
+            color: var(--sandstone);
+            flex-grow: 1;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin: 1.5rem 0;
+            transform: skewX(10deg) scale(1.1);
+            filter: brightness(110%) contrast(110%);
+            transition: all 0.4s;
+        }
+
+        .card-dates {
+            font-style: italic;
+            color: var(--stone);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .slant-card:hover {
+            transform: skewX(-10deg) translateY(-15px);
+            box-shadow: 0 20px 40px rgba(123, 104, 238, 0.4);
+        }
+
+        .slant-card:hover .card-image {
+            filter: brightness(130%) contrast(120%);
+        }
+
+        /* ===== ARTIFACTS SECTION ===== */
+        .artifacts-section {
+            padding: 8rem 0;
+            background: #131342;
+            position: relative;
+        }
+
+        .artifacts-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .artifact-item {
+            background: rgba(30, 30, 60, 0.5);
+            padding: 2rem;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(192, 192, 192, 0.2);
+        }
+
+        .artifact-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(123, 104, 238, 0.3);
+        }
+
+        .artifact-icon {
+            font-size: 2.5rem;
+            color: var(--stone);
+            margin-bottom: 1rem;
+        }
+
+        .artifact-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--sandstone);
+        }
+
+        .artifact-desc {
+            color: var(--sandstone);
+            font-size: 0.9rem;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            padding: 8rem 2rem;
+            background: var(--ancient);
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('/api/placeholder/1200/800') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .stats-title {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .stats-title::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: var(--stone);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--sandstone);
+            margin-top: 0.5rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== QUOTE SECTION ===== */
+        .quote-section {
+            padding: 6rem 0;
+            background: #1A1A4A;
+            text-align: center;
+        }
+
+        .quote-text {
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--sandstone);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .quote-text::before,
+        .quote-text::after {
+            content: """;
+            font-size: 4rem;
+            color: var(--stone);
+            position: absolute;
+            line-height: 0;
+        }
+
+        .quote-text::before {
+            left: -2rem;
+            top: 1rem;
+        }
+
+        .quote-text::after {
+            content: """;
+            right: -2rem;
+            bottom: 0;
+        }
+
+        .quote-author {
+            font-size: 1.2rem;
+            color: var(--stone);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--ancient);
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-link {
+            color: var(--sandstone);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--stone);
+        }
+
+        .footer-copyright {
+            font-size: 0.9rem;
+            color: var(--clay);
+            margin-top: 2rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+            }
+            
+            .artifacts-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 2rem;
+            }
+            
+            .hero-desc {
+                font-size: 1.2rem;
+            }
+            
+            .intro-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slant-card {
+                transform: skewX(-5deg);
+                min-height: 400px;
+            }
+            
+            .card-content {
+                transform: skewX(5deg);
+            }
+            
+            .quote-text {
+                font-size: 1.5rem;
+                padding: 0 2rem;
+            }
+            
+            .quote-text::before {
+                left: 0;
+            }
+            
+            .quote-text::after {
+                right: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .artifacts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Sand particle animation */
+        .sand-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sand {
+            position: absolute;
+            background-color: rgba(226, 197, 145, 0.5);
+            border-radius: 50%;
+            animation: float 20s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                opacity: 0; 
+                transform: translateY(0);
+            }
+            10%, 90% { 
+                opacity: 0.3; 
+            }
+            50% { 
+                opacity: 0.5; 
+                transform: translateY(-100px) translateX(50px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sand Particle Background -->
+    <div class="sand-particles" id="sand-particles"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Ancient</h1>
+                <h2 class="hero-subtitle">Legacies</h2>
+                <p class="hero-desc">Remembering the Visionaries and Leaders of Lost Civilizations</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION SECTION -->
+    <section class="intro-section">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2 class="intro-title">Echoes From The Forgotten Past</h2>
+                    <p>Throughout history, magnificent civilizations have risen and fallen, leaving behind enigmatic ruins and fragmented stories. Behind these grand societies stood remarkable individuals—visionaries, rulers, philosophers, and innovators who shaped the destiny of their people.</p>
+                    <p>Our immersive exhibition brings to life the historical figures who led these lost worlds. Through archaeological discoveries, ancient texts, and cultural artifacts, we illuminate the lives and achievements of extraordinary individuals whose legacies continue to inspire and mystify us today.</p>
+                </div>
+                <img src="/api/placeholder/600/400" alt="Ancient ruins" class="intro-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORICAL FIGURES SECTION -->
+    <section class="figures-section">
+        <div class="container">
+            <h2 class="section-title">Historical Luminaries</h2>
+            <p class="section-subtitle">Discover the visionary leaders and brilliant minds who shaped civilizations lost to time</p>
+            <div class="cards-grid">
+                <!-- Atlantis -->
+                <div class="slant-card atlantis">
+                    <div class="card-content">
+                        <span class="card-category">Atlantean Legacy</span>
+                        <h3 class="card-title">King Atlas</h3>
+                        <p class="card-desc">The legendary first ruler of Atlantis, son of Poseidon according to Plato's account. Under his wise governance, Atlantis flourished as a maritime power with unprecedented technological advancements and architectural marvels that rivaled the gods.</p>
+                        <div class="card-dates">Era: Approximately 9,600 BCE</div>
+                        <img src="/api/placeholder/400/200" alt="Artistic representation of King Atlas" class="card-image">
+                    </div>
+                </div>
+
+                <!-- Maya -->
+                <div class="slant-card maya">
+                    <div class="card-content">
+                        <span class="card-category">Mayan Visionary</span>
+                        <h3 class="card-title">Pacal the Great</h3>
+                        <p class="card-desc">K'inich Janaab' Pakal, ruler of Palenque for 68 years who transformed the city into a powerful Mayan center. His tomb within the Temple of Inscriptions revealed one of the most spectacular burial chambers in the Americas, showcasing advanced astronomical knowledge.</p>
+                        <div class="card-dates">Lived: 603-683 CE</div>
+                        <img src="/api/placeholder/400/200" alt="Pacal's sarcophagus lid" class="card-image">
+                    </div>
+                </div>
+
+                <!-- Lemuria -->
+                <div class="slant-card lemuria">
+                    <div class="card-content">
+                        <span class="card-category">Lemurian Sage</span>
+                        <h3 class="card-title">High Priestess Amara</h3>
+                        <p class="card-desc">Said to be the spiritual leader of Lemuria during its golden age, keeper of crystal technologies and telepathic arts. Ancient texts describe her as the bridge between humanity and higher dimensional beings, establishing the spiritual practices that became the foundation of Eastern philosophies.</p>
+                        <div class="card-dates">Period: Approximately 15,000 BCE</div>
+                        <img src="/api/placeholder/400/200" alt="Artistic representation of Amara" class="card-image">
+                    </div>
+                </div>
+
+                <!-- Mu -->
+                <div class="slant-card mu">
+                    <div class="card-content">
+                        <span class="card-category">Mu Architect</span>
+                        <h3 class="card-title">Emperor Ra Mu</h3>
+                        <p class="card-desc">The legendary ruler who oversaw the expansion of the Mu civilization across the Pacific. Ancient scrolls credit him with developing advanced agricultural systems, maritime navigation technologies, and establishing the first global trade networks before the great cataclysm.</p>
+                        <div class="card-dates">Reign: Circa 14,000 BCE</div>
+                        <img src="/api/placeholder/400/200" alt="Ancient tablet depicting Ra Mu" class="card-image">
+                    </div>
+                </div>
+
+                <!-- Hyperborea -->
+                <div class="slant-card hyperborea">
+                    <div class="card-content">
+                        <span class="card-category">Northern Mystery</span>
+                        <h3 class="card-title">Oracle Thule</h3>
+                        <p class="card-desc">The famed seeress of Hyperborea, the mythical northern paradise described by ancient Greek historians. Said to live for three centuries, she predicted the cycles of climate change that eventually forced her people to migrate southward, preserving their knowledge in hidden refuges.</p>
+                        <div class="card-dates">Active: Period before 10,000 BCE</div>
+                        <img src="/api/placeholder/400/200" alt="Artistic depiction of Oracle Thule" class="card-image">
+                    </div>
+                </div>
+
+                <!-- Aztec -->
+                <div class="slant-card aztec">
+                    <div class="card-content">
+                        <span class="card-category">Feathered Serpent</span>
+                        <h3 class="card-title">Quetzalcoatl</h3>
+                        <p class="card-desc">The legendary priest-king of Tollan who brought arts, agriculture, mathematics and astronomy to Mesoamerican civilizations. His departure and promised return shaped centuries of Aztec religious thought and ultimately played a crucial role in the Spanish conquest.</p>
+                        <div class="card-dates">Historical Figure: circa 10th century CE</div>
+                        <img src="/api/placeholder/400/200" alt="Stone carving of Quetzalcoatl" class="card-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTIFACTS SECTION -->
+    <section class="artifacts-section">
+        <div class="container">
+            <h2 class="section-title">Legendary Artifacts</h2>
+            <div class="artifacts-grid">
+                <div class="artifact-item">
+                    <div class="artifact-icon">🏛️</div>
+                    <h3 class="artifact-title">Atlantean Crystal</h3>
+                    <p class="artifact-desc">Fabled power source that sustained Atlantis's advanced technology and architecture.</p>
+                </div>
+                <div class="artifact-item">
+                    <div class="artifact-icon">📜</div>
+                    <h3 class="artifact-title">Dresden Codex</h3>
+                    <p class="artifact-desc">Oldest known Mayan manuscript containing astronomical calculations of stunning accuracy.</p>
+                </div>
+                <div class="artifact-item">
+                    <div class="artifact-icon">⚱️</div>
+                    <h3 class="artifact-title">Lemurian Tablets</h3>
+                    <p class="artifact-desc">Purported records of Lemurian wisdom said to be hidden in secret monasteries.</p>
+                </div>
+                <div class="artifact-item">
+                    <div class="artifact-icon">🗿</div>
+                    <h3 class="artifact-title">Moai Statues</h3>
+                    <p class="artifact-desc">Monolithic human figures on Easter Island, possible remnants of Mu civilization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUOTE SECTION -->
+    <section class="quote-section">
+        <div class="container">
+            <p class="quote-text">The past is never truly lost, only waiting to be rediscovered. In the fragments of forgotten civilizations lie the seeds of our future understanding.</p>
+            <p class="quote-author">— Dr. Elena Vasquez, Director of Ancient Legacies Institute</p>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="stats-title">The Scale of Lost Knowledge</h2>
+            <div class="stats-grid">
+                <div class="stat-item">7<span class="stat-label">Major Lost Civilizations</span></div>
+                <div class="stat-item">43<span class="stat-label">Royal Dynasties Vanished</span></div>
+                <div class="stat-item">12K<span class="stat-label">Years of Hidden History</span></div>
+                <div class="stat-item">118<span class="stat-label">Unexplained Archaeological Sites</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <h2 class="footer-title">Ancient Legacies</h2>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Exhibition Tour</a>
+                <a href="#" class="footer-link">Interactive Timeline</a>
+                <a href="#" class="footer-link">Archaeological Research</a>
+                <a href="#" class="footer-link">Educational Resources</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+            <p class="footer-copyright">© 2025 Ancient Legacies Institute. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create animated sand particles
+        document.addEventListener('DOMContentLoaded', function() {
+            const sandContainer = document.getElementById('sand-particles');
+            const sandCount = 50;
+            
+            for (let i = 0; i < sandCount; i++) {
+                const sand = document.createElement('div');
+                sand.className = 'sand';
+                
+                // Random size
+                const size = Math.random() * 5 + 1;
+                sand.style.width = `${size}px`;
+                sand.style.height = `${size}px`;
+                
+                // Random position
+                sand.style.left = `${Math.random() * 100}%`;
+                sand.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay
+                sand.style.animationDelay = `${Math.random() * 30}s`;
+                
+                sandContainer.appendChild(sand);
+            }
+        });
+    </script>
+</body>
+</html>

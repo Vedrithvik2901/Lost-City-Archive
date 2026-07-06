@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Civilizations - Architectural Marvels</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a18;
+            color: #e0e0e0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230a0a18"/><circle cx="10" cy="10" r="0.5" fill="%23ffffff20"/><circle cx="30" cy="40" r="0.5" fill="%23ffffff20"/><circle cx="55" cy="15" r="0.5" fill="%23ffffff20"/><circle cx="70" cy="60" r="0.5" fill="%23ffffff20"/><circle cx="90" cy="30" r="0.5" fill="%23ffffff20"/><circle cx="20" cy="80" r="0.5" fill="%23ffffff20"/><circle cx="45" cy="95" r="0.5" fill="%23ffffff20"/><circle cx="80" cy="75" r="0.5" fill="%23ffffff20"/></svg>');
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.7));
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        
+        .title {
+            font-size: 3.5rem;
+            color: #ffffff;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+        
+        .subtitle {
+            color: #b8b8d0;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: rgba(20, 20, 40, 0.8);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 20px;
+        }
+        
+        nav ul li a {
+            color: #b8b8d0;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: #ffffff;
+            background-color: rgba(60, 60, 100, 0.5);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('/api/placeholder/1200/500');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(10,10,24,0.7), rgba(10,10,24,0.9));
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #d0d0e0;
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: #d0d0f0;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px rgba(255,255,255,0.2);
+        }
+        
+        .section-subtitle {
+            color: #b8b8d0;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Civilization Grid */
+        .civilization-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .civilization-card {
+            background: linear-gradient(135deg, rgba(40,40,70,0.7), rgba(20,20,40,0.7));
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(100,100,150,0.2);
+        }
+        
+        .civilization-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .card-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(20,20,40,1), transparent);
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #d0d0f0;
+        }
+        
+        .card-text {
+            color: #b8b8d0;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .fun-fact {
+            font-size: 0.85rem;
+            padding: 8px 15px;
+            background-color: rgba(60,60,100,0.3);
+            border-radius: 20px;
+            color: #a0a0c0;
+            display: inline-block;
+        }
+        
+        .card-link {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #4a4a8a, #3a3a6a);
+            color: #d0d0f0;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card-link:hover {
+            background: linear-gradient(135deg, #5a5a9a, #4a4a7a);
+            box-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+        
+        /* Timeline Section */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 50px auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #2a2a4a;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: #2a2a4a;
+            border: 4px solid #4a4a8a;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item.left {
+            left: 0;
+        }
+        
+        .timeline-item.right {
+            left: 50%;
+        }
+        
+        .timeline-item.right::after {
+            left: -10px;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(40,40,70,0.7), rgba(20,20,40,0.7));
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .timeline-content h3 {
+            margin-bottom: 10px;
+            color: #d0d0f0;
+        }
+        
+        .timeline-content p {
+            color: #b8b8d0;
+        }
+        
+        .timeline-date {
+            color: #8a8aa0;
+            font-style: italic;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        /* Fact Boxes */
+        .fact-boxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .fact-box {
+            background: linear-gradient(135deg, rgba(40,40,70,0.7), rgba(20,20,40,0.7));
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 1px solid rgba(100,100,150,0.2);
+        }
+        
+        .fact-box h3 {
+            margin-bottom: 15px;
+            color: #d0d0f0;
+            font-size: 1.3rem;
+        }
+        
+        .fact-box p {
+            color: #b8b8d0;
+            font-size: 0.95rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to bottom, rgba(20,20,40,0.9), rgba(10,10,24,0.9));
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-nav {
+            margin-bottom: 40px;
+        }
+        
+        .footer-nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .footer-nav ul li {
+            margin: 0 15px 10px;
+        }
+        
+        .footer-nav ul li a {
+            color: #8a8aa0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-nav ul li a:hover {
+            color: #d0d0f0;
+        }
+        
+        .copyright {
+            color: #6a6a80;
+            font-size: 0.9rem;
+            margin-top: 20px;
+        }
+        
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.8rem;
+                letter-spacing: 5px;
+            }
+            
+            .hero {
+                height: 400px;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item.right {
+                left: 0%;
+            }
+            
+            .timeline-item::after {
+                left: 21px;
+            }
+            
+            .timeline-item.right::after {
+                left: 21px;
+            }
+            
+            .civilization-grid {
+                grid-template-columns: 1fr;
+            }
+            .home-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    z-index: 1000;
+  }
+
+  .home-button:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+  }
+        }
+    </style>
+</head>
+<body>
+    <a href="homet.html" class="home-button">
+        <i class="fas fa-home"></i> Home
+      </a>
+    <header>
+        <div class="container">
+            <h1 class="title">Lost Civilizations</h1>
+            <p class="subtitle">Exploring the architectural marvels of forgotten worlds</p>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            
+        </ul>
+    </nav>
+    
+    <div class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Monuments to Forgotten Empires</h2>
+            <p>Discover the extraordinary structures built by ancient civilizations that challenge our understanding of humanity's past and technological capabilities.</p>
+        </div>
+    </div>
+    
+    <section id="overview">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">The Forgotten Wonders</h2>
+                <p class="section-subtitle">Throughout history, extraordinary civilizations have risen, flourished, and mysteriously disappeared, leaving behind monumental structures that continue to baffle modern engineers and archaeologists.</p>
+            </div>
+            
+            <p>From towering pyramids to sprawling underground cities, these architectural achievements stand as testaments to human ingenuity and creativity. Using nothing but primitive tools and mathematical precision, ancient builders created structures that have withstood the test of time, outlasting the very civilizations that created them.</p>
+            
+            <p>What's most remarkable is that many of these feats were accomplished without the wheel, metal tools, or draft animals. Instead, they relied on sophisticated knowledge of mathematics, astronomy, engineering, and organizational systems that we are still working to fully understand today.</p>
+            
+            <p>As we explore these lost civilizations, we encounter not just physical monuments but windows into different ways of understanding the world. Their architecture often encoded astronomical observations, religious beliefs, and cultural values that give us rare glimpses into how our ancestors interpreted their place in the cosmos.</p>
+        </div>
+    </section>
+    
+    <section id="architectural-marvels">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Architectural Marvels</h2>
+                <p class="section-subtitle">Structures that defied the limitations of their era and continue to inspire wonder in the modern age.</p>
+            </div>
+            
+            <div class="civilization-grid">
+                <div class="civilization-card">
+                    <div class="card-image" style="background-image: url('images/gpsp9.png')"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">The Great Pyramid of Giza</h3>
+                        <p class="card-text">Built as a tomb for Pharaoh Khufu around 2560 BCE, this massive structure stood as the tallest human-made structure for over 3,800 years. The precision of its construction creates a perfect alignment with the cardinal points of the compass, with an error margin of just 0.05 degrees.</p>
+                        <div class="card-footer">
+                            <span class="fun-fact">Built with 2.3 million stone blocks</span>
+                            <a href="#" class="card-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="civilization-card">
+                    <div class="card-image" style="background-image: url('images/machu pichu.png')"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">Machu Picchu</h3>
+                        <p class="card-text">This 15th-century Inca citadel perched high in the Andes mountains features dry-stone walls with blocks so precisely cut that no mortar was needed. Despite being located in an earthquake-prone region, the structures remain intact due to innovative anti-seismic architectural techniques.</p>
+                        <div class="card-footer">
+                            <span class="fun-fact">Built without wheels or iron tools</span>
+                            <a href="#" class="card-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="civilization-card">
+                    <div class="card-image" style="background-image: url('images/gb.png')"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">Göbekli Tepe</h3>
+                        <p class="card-text">Predating Stonehenge by 6,000 years, this 12,000-year-old temple complex in Turkey contains massive T-shaped pillars carved with intricate animal reliefs. Built by hunter-gatherers before the advent of agriculture, it challenges our understanding of early human civilization.</p>
+                        <div class="card-footer">
+                            <span class="fun-fact">Oldest known megalithic structure</span>
+                            <a href="#" class="card-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="civilization-card">
+                    <div class="card-image" style="background-image: url('images/anwp9.png')"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">Angkor Wat</h3>
+                        <p class="card-text">This sprawling temple complex in Cambodia is the largest religious monument in the world. Built in the early 12th century, it features perfect symmetry and is aligned with the solar equinox. Its construction required moving 5-10 million sandstone blocks from a quarry 40km away.</p>
+                        <div class="card-footer">
+                            <span class="fun-fact">Moved 300 blocks per day by river</span>
+                            <a href="#" class="card-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="civilization-card">
+                    <div class="card-image" style="background-image: url('images/uvp9.jpeg')"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">Derinkuyu Underground City</h3>
+                        <p class="card-text">Carved into the soft volcanic rock of Cappadocia, Turkey, this massive subterranean settlement descends 18 stories below ground. It could shelter 20,000 people and included ventilation shafts, wells, kitchens, stables, wine cellars, and chapels.</p>
+                        <div class="card-footer">
+                            <span class="fun-fact">Featured 1,500-pound rolling stone doors</span>
+                            <a href="#" class="card-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="civilization-card">
+                    <div class="card-image" style="background-image: url('images/esp9.jpg0')"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">The Moai of Easter Island</h3>
+                        <p class="card-text">These iconic monolithic statues, averaging 13 feet tall and weighing 14 tons, were carved by the Rapa Nui people between 1250 and 1500 CE. Nearly 1,000 statues were created, with some weighing up to 80 tons and transported across the island without wheeled vehicles.</p>
+                        <div class="card-footer">
+                            <span class="fun-fact">Transported using "walking" technique</span>
+                            <a href="#" class="card-link">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="ancient-technology">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Ancient Engineering Techniques</h2>
+                <p class="section-subtitle">How did ancient builders achieve such remarkable feats without modern technology?</p>
+            </div>
+            
+            <div class="fact-boxes">
+                <div class="fact-box">
+                    <h3>Stone Transportation</h3>
+                    <p>Without the wheel, ancient Egyptians transported massive limestone blocks using wooden sleds on wet sand. Research has shown that wetting the sand reduced friction by up to 40%, enabling teams of workers to pull massive stones with significantly less effort.</p>
+                </div>
+                
+                <div class="fact-box">
+                    <h3>Precision Cutting</h3>
+                    <p>At sites like Puma Punku in Bolivia, stone blocks were cut with such precision that they fit together without mortar, with gaps too small to fit even a credit card between them. Theories suggest the use of copper tools with abrasive sand or possibly sonic drilling techniques.</p>
+                </div>
+                
+                <div class="fact-box">
+                    <h3>Astronomical Alignment</h3>
+                    <p>Many ancient structures like Newgrange in Ireland were precisely aligned with celestial events. This 5,200-year-old passage tomb was designed so that on the winter solstice, a beam of sunlight illuminates its central chamber, demonstrating sophisticated astronomical knowledge.</p>
+                </div>
+                
+                <div class="fact-box">
+                    <h3>Megalithic Lifting</h3>
+                    <p>The trilithons at Baalbek, Lebanon include stone blocks weighing up to 800 tons. Modern engineers believe they likely used a combination of levers, rolling logs, and earthen ramps, along with thousands of workers pulling in coordinated effort.</p>
+                </div>
+                
+                <div class="fact-box">
+                    <h3>Earthquake-Resistant Design</h3>
+                    <p>Inca stonework uses a technique called "ashlar masonry" where blocks are cut to fit together like a puzzle, often with bumps and protrusions that interlock. This allows walls to "dance" during earthquakes before settling back into place.</p>
+                </div>
+                
+                <div class="fact-box">
+                    <h3>Ancient Concrete</h3>
+                    <p>Roman concrete, particularly that used in harbor structures, has survived 2,000 years of battering by seawater. Analysis reveals it contains volcanic ash that actually causes the concrete to strengthen over time when exposed to seawater.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="timeline">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">A Timeline of Lost Wonders</h2>
+                <p class="section-subtitle">The rise and fall of great architectural achievements throughout human history.</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Circa 9600 BCE</span>
+                        <h3>Göbekli Tepe</h3>
+                        <p>The world's oldest known megalithic structure is built in present-day Turkey, featuring massive T-shaped pillars carved with animal figures, predating agriculture and settled communities.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Circa 3200 BCE</span>
+                        <h3>Stonehenge Initial Construction</h3>
+                        <p>The circular earthwork of Stonehenge begins, eventually evolving into the iconic stone circle that precisely tracks solstices and equinoxes.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Circa 2560 BCE</span>
+                        <h3>Great Pyramid of Giza</h3>
+                        <p>The Great Pyramid is completed after approximately 20 years of construction, standing as the tallest human-made structure for nearly 4,000 years.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Circa 2000 BCE</span>
+                        <h3>Mohenjo-daro</h3>
+                        <p>This advanced city of the Indus Valley Civilization features sophisticated urban planning, with a grid layout, advanced drainage systems, and the world's first known public water tank.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Circa 1450 BCE</span>
+                        <h3>Palace of Knossos</h3>
+                        <p>The complex, multi-story palace of the Minoan civilization reaches its height, featuring advanced plumbing, vivid frescoes, and the legendary labyrinth associated with the Minotaur myth.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Circa 100 CE</span>
+                        <h3>Teotihuacan</h3>
+                        <p>The massive Pyramid of the Sun is completed in this planned city that housed over 125,000 people, making it one of the largest cities in the world at that time.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Circa 1100-1200 CE</span>
+                        <h3>Angkor Wat</h3>
+                        <p>The world's largest religious monument is constructed, surrounded by a vast hydraulic system that managed the monsoon waters to support a city of up to one million people.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-date">Circa 1450 CE</span>
+                        <h3>Machu Picchu</h3>
+                        <p>The Inca royal estate is built high in the Andes mountains, featuring incredible stone masonry, astronomical alignments, and terraced fields that prevented erosion and landslides.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="mysteries">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Unsolved Mysteries</h2>
+                <p class="section-subtitle">Architectural puzzles that continue to challenge modern understanding.</p>
+            </div>
+            
+            <div class="civilization-grid">
+                <div class="civilization-card">
+                    <div class="card-content">
+                        <h3 class="card-title">The Nazca Lines</h3>
+                        <p class="card-text">Etched into the Peruvian desert between 500 BCE and 500 CE, these massive geoglyphs form perfectly straight lines and intricate animal figures that span up to 370 meters. The question remains: how did their creators design such precise figures without aerial views?</p>
+                    </div>
+                </div>
+                
+                <div class="civilization-card">
+                    <div class="card-content">
+                        <h3 class="card-title">The Antikythera Mechanism</h3>
+                        <p class="card-text">This 2,000-year-old Greek analog computer used at least 30 precisely engineered bronze gears to predict astronomical positions and eclipses. Its technological sophistication wouldn't be matched for another 1,500 years, raising questions about lost ancient mechanical knowledge.</p>
+                    </div>
+                </div>
+                
+                <div class="civilization-card">
+                    <div class="card-content">
+                        <h3 class="card-title">The Baalbek Trilithon</h3>
+                        <p class="card-text">Three massive limestone blocks in the Temple of Jupiter each weigh approximately 800 tons. Even with modern technology, moving such monoliths would be extremely challenging. How the ancient builders transported them from quarries several miles away remains unclear.</p>
+                    </div>
+                </div>
+                
+                <div class="civilization-card">
+                    <div class="card-content">
+                        <h3 class="card-title">Sacsayhuamán Walls</h3>
+                        <p class="card-text">This Inca fortress near Cusco, Peru features enormous stone blocks (some weighing over 100 tons) fitted together with such precision that not even a piece of paper can slide between them, despite their irregular, polygonal shapes.</p>
+                    </div>
+                </div>
+                
+                <div class="civilization-card">
+                    <div class="card-content">
+                        <h3 class="card-title">The Baghdad Battery</h3>
+                        <p class="card-text">Dating to around 250 BCE, this clay jar containing a copper cylinder and iron rod may have been capable of generating an electric current. If so, what purpose did electricity serve in the ancient world, 2,000 years before its "official" discovery?</p>
+                    </div>
+                </div>
+                
+                <div class="civilization-card">
+                    <div class="card-content">
+                        <h3 class="card-title">Göbekli Tepe's Sophistication</h3>
+                        <p class="card-text">How did hunter-gatherers 12,000 years ago organize themselves to build an astronomically aligned temple complex with massive carved stones, and what cultural or religious impetus drove them</p>

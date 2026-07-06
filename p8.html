@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artifact Reconstructor | Lost Civilizations</title>
+  <style>
+    :root {
+      --bg-color: #121212;
+      --text-color: #e0e0e0;
+      --accent-color: #8b5d33;
+      --secondary-bg: #1e1e1e;
+      --input-bg: #2a2a2a;
+      --border-color: #444;
+      --error-color: #ff6b6b;
+      --success-color: #66bb6a;
+    }
+    
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-color);
+    }
+    
+    .description {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+    
+    .form-container {
+      background-color: var(--secondary-bg);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      background-color: var(--input-bg);
+      color: var(--text-color);
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-color);
+    }
+    
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .error-message {
+      color: var(--error-color);
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+    
+    .file-input-container {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      cursor: pointer;
+    }
+    
+    .file-input-button {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      background-color: var(--input-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+    
+    .file-input {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    
+    .file-name {
+      margin-left: 1rem;
+      font-style: italic;
+    }
+    
+    .submit-btn {
+      background-color: var(--accent-color);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+    
+    .submit-btn:hover {
+      background-color: #a67745;
+    }
+    
+    .ancient-symbols {
+      display: flex;
+      justify-content: space-around;
+      margin: 2rem 0;
+      opacity: 0.2;
+      font-size: 2rem;
+    }
+    
+    .switch-container {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+      margin-left: 10px;
+    }
+    
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #666;
+      transition: .4s;
+      border-radius: 34px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: var(--accent-color);
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+    
+    .success-message {
+      background-color: var(--success-color);
+      color: white;
+      padding: 1rem;
+      border-radius: 4px;
+      margin-top: 1rem;
+      display: none;
+      text-align: center;
+    }
+    
+    /* Light mode styles */
+    .light-mode {
+      --bg-color: #f5f5f5;
+      --text-color: #333;
+      --secondary-bg: #ffffff;
+      --input-bg: #f9f9f9;
+      --border-color: #ddd;
+    }
+    .back-button-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+}
+
+.back-button {
+  background-color: #4CAF50; /* Green background */
+  color: white; /* White text */
+  border: none; /* No border */
+  padding: 10px 20px; /* Padding for size */
+  font-size: 16px; /* Font size */
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.back-button:hover {
+  background-color: #45a049; /* Darker green on hover */
+}
+
+  </style>
+</head>
+<body>
+    <div class="back-button-container">
+        <button class="back-button" onclick="window.location.href='p62.html'">← Back</button>
+      </div>
+      
+  <div class="container">
+    <div class="switch-container">
+      Dark Mode
+      <label class="switch">
+        <input type="checkbox" id="theme-toggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <header>
+      <h1>Artifact Reconstructor</h1>
+      <p class="description">Submit details to reconstruct an imaginary lost artifact from ancient civilizations. Our team of archaeologists and historians will analyze your submission and create a virtual reconstruction.</p>
+    </header>
+    
+    <div class="form-container">
+      <form id="artifact-form">
+        <div class="form-group">
+          <label for="artifact-name">Artifact Name*</label>
+          <input type="text" id="artifact-name" name="artifact-name" required>
+          <div class="error-message" id="artifact-name-error">Please enter a unique name for the artifact (at least 3 characters).</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="material-type">Material Type*</label>
+          <select id="material-type" name="material-type" required>
+            <option value="">Select a material</option>
+            <option value="stone">Stone</option>
+            <option value="metal">Metal</option>
+            <option value="clay">Clay/Ceramic</option>
+            <option value="wood">Wood</option>
+            <option value="bone">Bone/Ivory</option>
+            <option value="textile">Textile</option>
+            <option value="crystal">Crystal/Gemstone</option>
+            <option value="unknown">Unknown Material</option>
+          </select>
+          <div class="error-message" id="material-type-error">Please select a material type.</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="civilization-origin">Civilization Origin*</label>
+          <select id="civilization-origin" name="civilization-origin" required>
+            <option value="">Select a civilization</option>
+            <option value="maya">Maya</option>
+            <option value="egyptian">Ancient Egyptian</option>
+            <option value="atlantis">Atlantis</option>
+            <option value="sumerian">Sumerian</option>
+            <option value="anasazi">Anasazi</option>
+            <option value="minoan">Minoan</option>
+            <option value="indus">Indus Valley</option>
+            <option value="olmec">Olmec</option>
+            <option value="unknown">Unknown Origin</option>
+          </select>
+          <div class="error-message" id="civilization-origin-error">Please select a civilization of origin.</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="time-period">Estimated Time Period*</label>
+          <input type="text" id="time-period" name="time-period" placeholder="e.g., 3000 BCE - 2500 BCE" required>
+          <div class="error-message" id="time-period-error">Please enter a valid time period (should contain BCE/CE designation).</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="artifact-function">Estimated Use or Function*</label>
+          <textarea id="artifact-function" name="artifact-function" required></textarea>
+          <div class="error-message" id="artifact-function-error">Please describe the artifact's function (minimum 20 characters).</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="artifact-significance">Historical Significance*</label>
+          <textarea id="artifact-significance" name="artifact-significance" placeholder="Describe why this artifact would be important to the civilization" required></textarea>
+          <div class="error-message" id="artifact-significance-error">Please describe the artifact's significance (minimum 30 characters).</div>
+        </div>
+        
+        <div class="form-group">
+          <label>Upload a Sketch (optional)</label>
+          <div class="file-input-container">
+            <div class="file-input-button">Choose File</div>
+            <input type="file" id="artifact-sketch" name="artifact-sketch" class="file-input" accept="image/*">
+          </div>
+          <span class="file-name" id="file-name">No file chosen</span>
+          <div class="error-message" id="artifact-sketch-error">Please upload an image file (JPG, PNG, or GIF).</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="discovery-location">Discovery Location*</label>
+          <input type="text" id="discovery-location" name="discovery-location" placeholder="Where might this artifact have been discovered?" required>
+          <div class="error-message" id="discovery-location-error">Please enter a valid discovery location.</div>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Your Email*</label>
+          <input type="email" id="email" name="email" placeholder="To receive your artifact reconstruction" required>
+          <div class="error-message" id="email-error">Please enter a valid email address.</div>
+        </div>
+        
+        <button type="submit" class="submit-btn">Submit for Reconstruction</button>
+      </form>
+      
+      <div class="success-message" id="success-message">
+        Thank you! Your artifact details have been submitted for reconstruction. Our team will analyze your submission and send the virtual reconstruction to your email.
+      </div>
+    </div>
+    
+    <div class="ancient-symbols">
+      <span>𓀀</span>
+      <span>𓁹</span>
+      <span>𓂀</span>
+      <span>𓆓</span>
+      <span>𓊝</span>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('theme-toggle');
+    
+    themeToggle.addEventListener('change', () => {
+      document.body.classList.toggle('light-mode', !themeToggle.checked);
+    });
+    
+    // File input handling
+    const fileInput = document.getElementById('artifact-sketch');
+    const fileName = document.getElementById('file-name');
+    
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) {
+        fileName.textContent = fileInput.files[0].name;
+      } else {
+        fileName.textContent = 'No file chosen';
+      }
+      validateField(fileInput);
+    });
+    
+    // Form validation
+    const form = document.getElementById('artifact-form');
+    const successMessage = document.getElementById('success-message');
+    
+    // Validation functions for each field
+    function validateName(input) {
+      const minLength = 3;
+      return input.value.trim().length >= minLength;
+    }
+    
+    function validateSelect(select) {
+      return select.value !== '';
+    }
+    
+    function validateTimePeriod(input) {
+      const value = input.value.trim();
+      return value.length > 0 && (value.includes('BCE') || value.includes('CE'));
+    }
+    
+    function validateFunction(textarea) {
+      const minLength = 20;
+      return textarea.value.trim().length >= minLength;
+    }
+    
+    function validateSignificance(textarea) {
+      const minLength = 30;
+      return textarea.value.trim().length >= minLength;
+    }
+    
+    function validateLocation(input) {
+      return input.value.trim().length >= 5;
+    }
+    
+    function validateEmail(input) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(input.value);
+    }
+    
+    function validateFile(input) {
+      if (input.files.length === 0) return true; // Optional
+      
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+      return allowedTypes.includes(input.files[0].type);
+    }
+    
+    // Show/hide error messages
+    function showError(input) {
+      const errorElement = document.getElementById(`${input.id}-error`);
+      if (errorElement) {
+        errorElement.style.display = 'block';
+      }
+    }
+    
+    function hideError(input) {
+      const errorElement = document.getElementById(`${input.id}-error`);
+      if (errorElement) {
+        errorElement.style.display = 'none';
+      }
+    }
+    
+    // Validate a single field
+    function validateField(input) {
+      let isValid = true;
+      
+      switch(input.id) {
+        case 'artifact-name':
+          isValid = validateName(input);
+          break;
+        case 'material-type':
+        case 'civilization-origin':
+          isValid = validateSelect(input);
+          break;
+        case 'time-period':
+          isValid = validateTimePeriod(input);
+          break;
+        case 'artifact-function':
+          isValid = validateFunction(input);
+          break;
+        case 'artifact-significance':
+          isValid = validateSignificance(input);
+          break;
+        case 'discovery-location':
+          isValid = validateLocation(input);
+          break;
+        case 'email':
+          isValid = validateEmail(input);
+          break;
+        case 'artifact-sketch':
+          isValid = validateFile(input);
+          break;
+      }
+      
+      if (isValid) {
+        hideError(input);
+      } else {
+        showError(input);
+      }
+      
+      return isValid;
+    }
+    
+    // Add input event listeners to all fields
+    const inputs = form.querySelectorAll('input, select, textarea');
+    inputs.forEach(input => {
+      input.addEventListener('input', () => {
+        validateField(input);
+      });
+      
+      input.addEventListener('blur', () => {
+        validateField(input);
+      });
+    });
+    
+    // Form submission
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      let isFormValid = true;
+      
+      // Validate all fields
+      inputs.forEach(input => {
+        if (input.type === 'file') return; // Skip file input as it's optional
+        if (!validateField(input)) {
+          isFormValid = false;
+        }
+      });
+      
+      if (isFormValid) {
+        // Show success message and reset form
+        successMessage.style.display = 'block';
+        form.reset();
+        fileName.textContent = 'No file chosen';
+        
+        // Hide success message after 5 seconds
+        setTimeout(() => {
+          successMessage.style.display = 'none';
+        }, 5000);
+      }
+    });
+  </script>
+</body>
+</html>

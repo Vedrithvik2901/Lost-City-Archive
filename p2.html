@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Civilisations - Timelines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> 
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0a081f;
+            color: white;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(ellipse at center, #1a1a3a 0%, #0a081f 100%);
+            position: relative;
+        }
+
+        /* Ancient pattern overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(138, 127, 176, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(138, 127, 176, 0.03) 0%, transparent 20%),
+                linear-gradient(45deg, transparent 48%, rgba(255,215,0,0.03) 49%, rgba(255,215,0,0.03) 51%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(255,215,0,0.03) 49%, rgba(255,215,0,0.03) 51%, transparent 52%);
+            background-size: 3em 3em;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Hieroglyph decorations */
+        .hieroglyph {
+            position: fixed;
+            font-size: 2rem;
+            color: rgba(255, 215, 0, 0.15);
+            z-index: -1;
+        }
+        .decor-1 { top: 20%; left: 5%; }
+        .decor-2 { bottom: 30%; right: 5%; transform: scaleX(-1); }
+        .decor-3 { top: 10%; right: 10%; }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem;
+            position: relative;
+        }
+
+        /* Ancient border motif */
+        .container::before {
+            content: "⌯ ⌯ ⌯";
+            position: absolute;
+            top: -1rem;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: rgba(255, 215, 0, 0.2);
+            letter-spacing: 1rem;
+            font-size: 1.5rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: #FFD700;
+            margin-bottom: 3rem;
+            font-size: 3rem;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            position: relative;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            margin: 4rem 0;
+        }
+
+        .timeline-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 3rem;
+            padding: 2rem 0;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .timeline-container::-webkit-scrollbar {
+            height: 12px;
+        }
+
+        .timeline-container::-webkit-scrollbar-thumb {
+            background: #8a7fb0;
+            border-radius: 6px;
+        }
+
+        .timeline-card {
+            min-width: 450px;
+            height: 550px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            position: relative;
+            scroll-snap-align: start;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        /* Papyrus texture effect */
+        .timeline-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(rgba(218, 200, 160, 0.03), 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="none" stroke="%238a7fb0" stroke-width="0.5" opacity="0.05" d="M0,0 L100,100 M100,0 L0,100"/></svg>'));
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            border-radius: 15px;
+        }
+
+        .timeline-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            transition: all 0.5s ease;
+        }
+
+        .timeline-card.active::before {
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(8px);
+        }
+
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem;
+            transform: translateY(100%);
+            transition: all 0.5s ease;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+        }
+
+        .timeline-card.active .card-content {
+            transform: translateY(0);
+        }
+
+        .card-front {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .timeline-card.active .card-front {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .card-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: #FFD700;
+            text-shadow: 0 0 8px black;
+        }
+
+        .card-subtitle {
+            font-size: 1.3rem;
+            color: #aaa;
+        }
+
+        .timeline-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .timeline-card.active .timeline-content {
+            max-height: 400px;
+        }
+
+        .timeline-content h3 {
+            font-size: 1.8rem;
+            color: #FFD700;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline-content ul {
+            padding-left: 2rem;
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .timeline-content li {
+            margin-bottom: 1rem;
+        }
+
+        /* Bottom Section */
+        .bottom-section {
+            display: flex;
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .quiz-form {
+            flex: 1;
+            min-width: 500px;
+            background: #1a1a2e;
+            padding: 3rem;
+            border-radius: 15px;
+            border: 2px solid #8a7fb0;
+            position: relative;
+        }
+
+        /* Form corner accent */
+        .quiz-form::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+        }
+
+        .fun-facts {
+            flex: 1;
+            min-width: 500px;
+            background: #1a1a2e;
+            padding: 3rem;
+            border-radius: 15px;
+            border: 2px solid #8a7fb0;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        /* Decorative quotes */
+        .fun-facts::before {
+            content: "❝";
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 3rem;
+            color: rgba(255, 215, 0, 0.1);
+        }
+
+        .fun-facts::after {
+            content: "❞";
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            font-size: 3rem;
+            color: rgba(255, 215, 0, 0.1);
+        }
+
+        .quiz-form h3, .fun-facts h3 {
+            color: #FFD700;
+            margin-top: 0;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .quiz-form h3::after {
+            content: "";
+            position: absolute;
+            bottom: -0.5rem;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #8a7fb0, transparent);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 1.2rem;
+            margin-bottom: 0.5rem;
+            background: #252545;
+            border: 2px solid #8a7fb0;
+            color: white;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.3);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        button[type="submit"] {
+            background: #8a7fb0;
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            width: 100%;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Button shine effect */
+        button[type="submit"]::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 215, 0, 0) 0%,
+                rgba(255, 215, 0, 0) 30%,
+                rgba(255, 215, 0, 0.1) 45%,
+                rgba(255, 215, 0, 0) 60%,
+                rgba(255, 215, 0, 0) 100%
+            );
+            transform: rotate(30deg);
+            transition: all 0.7s;
+        }
+
+        button[type="submit"]:hover {
+            background: #9d91c7;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 127, 176, 0.4);
+        }
+
+        button[type="submit"]:hover::after {
+            left: 100%;
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .fun-facts p {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .fun-facts p:before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #FFD700;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 2rem;
+            }
+            
+            .bottom-section {
+                flex-direction: column;
+            }
+            
+            .quiz-form, .fun-facts {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hieroglyph {
+                display: none;
+            }
+            
+            .container::before {
+                font-size: 1rem;
+                letter-spacing: 0.5rem;
+            }
+            
+            .timeline-card {
+                min-width: 350px;
+                height: 500px;
+            }
+            
+            .card-title {
+                font-size: 2rem;
+            }
+            
+            .card-content {
+                padding: 1.5rem;
+            }
+            
+            .quiz-form, .fun-facts {
+                padding: 2rem;
+            }
+
+            .fun-facts::before,
+            .fun-facts::after {
+                font-size: 2rem;
+            }
+            
+  .home-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    z-index: 1000;
+  }
+
+  .home-button:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+  }
+  
+ 
+
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="home-button">
+        <i class="fas fa-home"></i> Home
+      </a>
+      
+    <!-- Hieroglyph Decorations -->
+    <div class="hieroglyph decor-1">𓃭</div>
+    <div class="hieroglyph decor-2">𓁿</div>
+    <div class="hieroglyph decor-3">𓂀</div>
+
+    <div class="container">
+        <h1>Lost Civilisations Timeline</h1>
+        
+        <div class="timeline-section">
+            <div class="timeline-container" id="timelineContainer">
+                <!-- Atlantis -->
+                <div class="timeline-card" 
+                     style="background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"
+                     onclick="toggleTimeline(this)">
+                    <div class="card-front">
+                        <h2 class="card-title">Atlantis</h2>
+                        <p class="card-subtitle">The Legendary Sunken City</p>
+                    </div>
+                    <div class="card-content">
+                        <h3>Atlantis Timeline</h3>
+                        <div class="timeline-content">
+                            <ul>
+                                <li><strong>360 BCE:</strong> First mentioned by Plato in dialogues "Timaeus" and "Critias" as an advanced naval power that sank around 9600 BCE</li>
+                                <li><strong>Theory:</strong> Possible connection to the Minoan eruption on Santorini (1600 BCE) which devastated the advanced Minoan civilization</li>
+                                <li><strong>Modern Searches:</strong> Numerous expeditions have searched locations from the Mediterranean to the Caribbean without conclusive evidence</li>
+                                <li><strong>Cultural Impact:</strong> Inspired countless books, films, and theories about advanced ancient civilizations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Indus Valley -->
+                <div class="timeline-card" 
+                     style="background-image: url('https://images.unsplash.com/photo-1587474260584-136574528ed5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"
+                     onclick="toggleTimeline(this)">
+                    <div class="card-front">
+                        <h2 class="card-title">Indus Valley</h2>
+                        <p class="card-subtitle">Ancient Urban Civilization</p>
+                    </div>
+                    <div class="card-content">
+                        <h3>Indus Valley Timeline</h3>
+                        <div class="timeline-content">
+                            <ul>
+                                <li><strong>3300-2600 BCE:</strong> Early Harappan phase with established trade networks and early urban centers</li>
+                                <li><strong>2600-1900 BCE:</strong> Mature Harappan phase - cities like Mohenjo-Daro and Harappa flourish with advanced urban planning</li>
+                                <li><strong>1900-1300 BCE:</strong> Gradual decline possibly due to climate change and the drying of the Ghaggar-Hakra river</li>
+                                <li><strong>Legacy:</strong> Developed one of the world's first writing systems (still undeciphered) and standardized weights and measures</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mesopotamia -->
+                <div class="timeline-card" 
+                     style="background-image: url('images/ChatGPT Image Mar 31, 2025, 02_03_45 PM.png');"
+                     onclick="toggleTimeline(this)">
+                    <div class="card-front">
+                        <h2 class="card-title">Mesopotamia</h2>
+                        <p class="card-subtitle">Cradle of Civilization</p>
+                    </div>
+                    <div class="card-content">
+                        <h3>Mesopotamia Timeline</h3>
+                        <div class="timeline-content">
+                            <ul>
+                                <li><strong>3500 BCE:</strong> Sumerians develop cuneiform - the world's first writing system</li>
+                                <li><strong>2334 BCE:</strong> Sargon of Akkad creates history's first empire stretching from the Persian Gulf to the Mediterranean</li>
+                                <li><strong>1792 BCE:</strong> Hammurabi establishes his famous law code with "an eye for an eye" principle</li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Easter Island -->
+                <div class="timeline-card" 
+                     style="background-image: url('https://images.unsplash.com/photo-1526397751294-331021109fbd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"
+                     onclick="toggleTimeline(this)">
+                    <div class="card-front">
+                        <h2 class="card-title">Easter Island</h2>
+                        <p class="card-subtitle">Land of the Moai</p>
+                    </div>
+                    <div class="card-content">
+                        <h3>Easter Island Timeline</h3>
+                        <div class="timeline-content">
+                            <ul>
+                                <li><strong>300-1200 CE:</strong> Polynesian settlers develop complex society with monumental architecture</li>
+                                <li><strong>1200-1500 CE:</strong> Construction of nearly 900 Moai statues, some weighing over 80 tons</li>
+                                <li><strong>1722 CE:</strong> European contact by Dutch explorer Jacob Roggeveen on Easter Sunday (hence the name)</li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Khmer Empire -->
+                <div class="timeline-card" 
+                     style="background-image: url('https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"
+                     onclick="toggleTimeline(this)">
+                    <div class="card-front">
+                        <h2 class="card-title">Khmer Empire</h2>
+                        <p class="card-subtitle">Builders of Angkor Wat</p>
+                    </div>
+                    <div class="card-content">
+                        <h3>Khmer Empire Timeline</h3>
+                        <div class="timeline-content">
+                            <ul>
+                                <li><strong>802 CE:</strong> Jayavarman II declares independence from Java and establishes the Khmer Empire</li>
+                                <li><strong>1113-1150 CE:</strong> Suryavarman II builds Angkor Wat as his state temple and eventual mausoleum</li>
+                                <li><strong>1177 CE:</strong> Cham invasion temporarily ends Khmer dominance until Jayavarman VII rebuilds</li>
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bottom-section">
+            <div class="quiz-form">
+                <h3>Test Your Knowledge!</h3>
+                <form id="civilizationQuiz">
+                    <div class="form-group">
+                        <label for="stoneHeads">Which civilization is associated with the massive stone heads found in Mesoamerica?</label>
+                        <input type="text" id="stoneHeads" placeholder="Enter civilization name" required>
+                        <div class="error" id="stoneHeadsError">Please provide the correct civilization name (Hint: They created colossal head sculptures)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="question1">Which civilization built Angkor Wat?</label>
+                        <input type="text" id="question1" placeholder="Enter your answer" required>
+                        <div class="error" id="error1">Please provide the correct civilization name (Hint: It starts with 'K')</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="question2">What writing system did Sumerians develop?</label>
+                        <input type="text" id="question2" placeholder="Enter your answer" required>
+                        <div class="error" id="error2">Please provide the correct writing system name (Hint: It means 'wedge-shaped')</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="civilizationSelect">Select the civilization that mysteriously disappeared around 1300 BCE</label>
+                        <select id="civilizationSelect" required>
+                            <option value="">Choose a civilization</option>
+                            <option>Atlantis</option>
+                            <option>Indus Valley</option>
+                            <option>Mesopotamia</option>
+                            <option>Easter Island</option>
+                            <option>Khmer Empire</option>
+                        </select>
+                        <div class="error" id="error3">Please select the correct option (Hint: They had advanced drainage systems)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="question4">What was the primary reason for Easter Island's collapse?</label>
+                        <textarea id="question4" placeholder="Explain in 2-3 sentences" required></textarea>
+                        <div class="error" id="error4">Please provide a brief explanation (Hint: It involves environmental destruction)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Your email (optional for quiz results)</label>
+                        <input type="email" id="email" placeholder="example@domain.com" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+                        <div class="error" id="error5">Please enter a valid email format (name@domain.com)</div>
+                    </div>
+                    
+                    <button type="submit">Submit Answers</button>
+                </form>
+            </div>
+            
+            <div class="fun-facts">
+                <h3>Did You Know?</h3>
+                <p>The Indus Valley Civilization had the world's first urban sanitation systems with covered drains running beneath streets!</p>
+                <p>Easter Island's Moai statues average 13 feet tall and weigh 14 tons each, with the largest unfinished statue being 69 feet tall.</p>
+                <p>Angkor Wat is the largest religious monument in the world, covering 402 acres - originally dedicated to Vishnu before becoming Buddhist.</p>
+                <p>Plato described Atlantis as having concentric rings of water and land, with a grand capital city at the center.</p>
+                <p>Cuneiform is one of the earliest known systems of writing, using wedge-shaped marks on clay tablets.</p>
+                <p>The Khmer Empire's water management system included massive reservoirs (barays) that could hold up to 50 million cubic meters of water.</p>
+                <p>The Olmec civilization (1500-400 BCE) created massive stone heads weighing up to 50 tons, each with unique facial features.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Timeline Card Toggle Function
+        function toggleTimeline(card) {
+            const container = document.getElementById('timelineContainer');
+            const allCards = container.querySelectorAll('.timeline-card');
+            
+            // Close all other cards
+            allCards.forEach(c => {
+                if (c !== card) {
+                    c.classList.remove('active');
+                }
+            });
+            
+            // Toggle clicked card
+            card.classList.toggle('active');
+        }
+
+        // Enhanced Form Validation
+        document.getElementById('civilizationQuiz').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+            
+            // Validate Stone Heads (Olmec)
+            const stoneHeads = document.getElementById('stoneHeads');
+            const stoneHeadsError = document.getElementById('stoneHeadsError');
+            if (!stoneHeads.value.trim() || !stoneHeads.value.toLowerCase().includes('olmec')) {
+                stoneHeadsError.style.display = 'block';
+                isValid = false;
+            } else {
+                stoneHeadsError.style.display = 'none';
+            }
+            
+            // Validate Question 1 (Khmer Empire)
+            const q1 = document.getElementById('question1');
+            const q1Error = document.getElementById('error1');
+            if (!q1.value.trim() || !q1.value.toLowerCase().includes('khmer')) {
+                q1Error.style.display = 'block';
+                isValid = false;
+            } else {
+                q1Error.style.display = 'none';
+            }
+            
+            // Validate Question 2 (Cuneiform)
+            const q2 = document.getElementById('question2');
+            const q2Error = document.getElementById('error2');
+            if (!q2.value.trim() || !q2.value.toLowerCase().includes('cuneiform')) {
+                q2Error.style.display = 'block';
+                isValid = false;
+            } else {
+                q2Error.style.display = 'none';
+            }
+            
+            // Validate Select (Indus Valley)
+            const select = document.getElementById('civilizationSelect');
+            const selectError = document.getElementById('error3');
+            if (!select.value || select.value !== 'Indus Valley') {
+                selectError.style.display = 'block';
+                isValid = false;
+            } else {
+                selectError.style.display = 'none';
+            }
+            
+            // Validate Textarea (Easter Island collapse)
+            const q4 = document.getElementById('question4');
+            const q4Error = document.getElementById('error4');
+            if (!q4.value.trim() || q4.value.trim().split(' ').length < 5) {
+                q4Error.style.display = 'block';
+                isValid = false;
+            } else {
+                q4Error.style.display = 'none';
+            }
+            
+            // Validate Email if provided
+            const email = document.getElementById('email');
+            const emailError = document.getElementById('error5');
+            if (email.value && !email.validity.valid) {
+                emailError.style.display = 'block';
+                isValid = false;
+            } else {
+                emailError.style.display = 'none';
+            }
+            
+            if (isValid) {
+                alert('Quiz submitted successfully! Check your email for results if provided.');
+                this.reset();
+                
+                // Close all timeline cards on successful submission
+                document.querySelectorAll('.timeline-card').forEach(card => {
+                    card.classList.remove('active');
+                });
+            } else {
+                // Scroll to first error
+                const firstError = document.querySelector('.error[style="display: block;"]');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+
+        // Close timeline cards when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.timeline-card')) {
+                const allCards = document.querySelectorAll('.timeline-card');
+                allCards.forEach(card => {
+                    card.classList.remove('active');
+                });
+            }
+        });
+
+        // Real-time validation for email
+        document.getElementById('email').addEventListener('input', function() {
+            const error = document.getElementById('error5');
+            if (this.value && !this.validity.valid) {
+                error.style.display = 'block';
+            } else {
+                error.style.display = 'none';
+            }
+        });
+
+        // Add subtle animation to timeline cards on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.timeline-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>

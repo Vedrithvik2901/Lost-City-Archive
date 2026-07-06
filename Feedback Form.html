@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Lost Cities of History</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: #0c0c14;
+            background-image: radial-gradient(circle, #1a1a2e, #0c0c14);
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+        }
+        
+        header {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.3)), url('/api/placeholder/1200/400');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px 60px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            margin: 0;
+            text-transform: uppercase;
+            color: #e0e0e0;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #d4af37;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: rgba(10, 10, 20, 0.9);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo a {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-links li {
+            margin: 0 10px;
+        }
+        
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            padding: 5px 10px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: #d4af37;
+        }
+        
+        /* Feedback Form */
+        .feedback-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: rgba(26, 26, 46, 0.7);
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .feedback-intro {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .feedback-intro h2 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #d4af37;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 5px;
+            color: #e0e0e0;
+            font-family: 'Raleway', sans-serif;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        /* Range Slider Styling */
+        .range-slider {
+            width: 100%;
+        }
+        
+        .range-slider input {
+            width: 100%;
+            accent-color: #d4af37;
+        }
+        
+        .range-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.8rem;
+        }
+        
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-item input[type="radio"] {
+            margin-right: 5px;
+            accent-color: #d4af37;
+        }
+        
+        /* Checkbox Styling */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 8px;
+            accent-color: #d4af37;
+        }
+        
+        /* Submit Button */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #d4af37;
+            color: #0c0c14;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+        
+        .submit-btn:hover {
+            background-color: #e5c158;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            padding: 15px;
+            background-color: rgba(39, 174, 96, 0.2);
+            border-left: 4px solid #27ae60;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(10, 10, 20, 0.9);
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #d4af37;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            font-size: 0.9rem;
+        }
+        
+        /* Error Styling */
+        .error {
+            color: #ff6b6b;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        .error-border {
+            border: 1px solid #ff6b6b !important;
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            .logo {
+                margin-bottom: 10px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .feedback-container {
+                margin: 20px 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#">LOST CITIES</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="Home Page.html">Home</a></li>
+                <li><a href="#">Map</a></li>
+                <li><a href="#">Community</a></li>
+                <li><a href="About Us.html">About</a></li>
+                <li><a href="FAQs page.html">FAQs</a></li>
+                <li><a href="#" class="active"></a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Header Section -->
+    <header>
+        <h1>Share Your Thoughts</h1>
+        <p class="subtitle">Help us improve your journey through lost civilizations</p>
+    </header>
+    
+    <!-- Feedback Form Section -->
+    <section class="feedback-container">
+        <div class="success-message" id="successMessage">
+            <h3>Thank you for your feedback!</h3>
+            <p>Your insights will help us enhance the Lost Cities experience for everyone.</p>
+        </div>
+        
+        <div class="feedback-intro">
+            <h2>Your Feedback Matters</h2>
+            <p>We're committed to creating the best possible experience for explorers of ancient history. Your thoughts and suggestions help us improve.</p>
+        </div>
+        
+        <form id="feedbackForm">
+            <!-- Basic Information -->
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name (optional)">
+                <span id="nameError" class="error"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Your email address (optional)">
+                <span id="emailError" class="error"></span>
+            </div>
+            
+            <!-- Visitor Type - Radio Buttons -->
+            <div class="form-group">
+                <label>How would you describe yourself? *</label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="historian" name="visitorType" value="historian">
+                        <label for="historian">Historian/Archaeologist</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="student" name="visitorType" value="student">
+                        <label for="student">Student</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="teacher" name="visitorType" value="teacher">
+                        <label for="teacher">Teacher/Educator</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="enthusiast" name="visitorType" value="enthusiast">
+                        <label for="enthusiast">History Enthusiast</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="other" name="visitorType" value="other">
+                        <label for="other">Other</label>
+                    </div>
+                </div>
+                <span id="visitorTypeError" class="error"></span>
+            </div>
+            
+            <!-- Ratings - Range Sliders -->
+            <div class="form-group">
+                <label for="design-rating">Design/Interface</label>
+                <div class="range-slider">
+                    <input type="range" id="design-rating" name="design" min="1" max="5" step="1" value="3">
+                    <div class="range-labels">
+                        <span>Poor</span>
+                        <span>Average</span>
+                        <span>Excellent</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="content-rating">Content Quality</label>
+                <div class="range-slider">
+                    <input type="range" id="content-rating" name="content" min="1" max="5" step="1" value="3">
+                    <div class="range-labels">
+                        <span>Poor</span>
+                        <span>Average</span>
+                        <span>Excellent</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="navigation-rating">Ease of Navigation</label>
+                <div class="range-slider">
+                    <input type="range" id="navigation-rating" name="navigation" min="1" max="5" step="1" value="3">
+                    <div class="range-labels">
+                        <span>Poor</span>
+                        <span>Average</span>
+                        <span>Excellent</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Features Used - Checkboxes -->
+            <div class="form-group">
+                <label>Which features have you used? (Check all that apply)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="cityProfiles" name="features" value="cityProfiles">
+                        <label for="cityProfiles">City Profiles</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="timeline" name="features" value="timeline">
+                        <label for="timeline">Interactive Timeline</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="worldMap" name="features" value="worldMap">
+                        <label for="worldMap">World Map</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="articles" name="features" value="articles">
+                        <label for="articles">Articles & Resources</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="search" name="features" value="search">
+                        <label for="search">Search Functionality</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Open-ended Feedback -->
+            <div class="form-group">
+                <label for="likedMost">What do you like most about our site? *</label>
+                <textarea id="likedMost" name="likedMost" placeholder="Tell us what you enjoyed..."></textarea>
+                <span id="likedMostError" class="error"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="improvements">What could we improve? *</label>
+                <textarea id="improvements" name="improvements" placeholder="Suggestions for making the site better..."></textarea>
+                <span id="improvementsError" class="error"></span>
+            </div>
+            
+            <!-- Future Features dropdown -->
+            <div class="form-group">
+                <label for="futureFeature">Which feature would you most like to see added? *</label>
+                <select id="futureFeature" name="futureFeature">
+                    <option value="">Select an option</option>
+                    <option value="virtualTours">Virtual Tours</option>
+                    <option value="interactiveModels">3D Interactive Models</option>
+                    <option value="expertInterviews">Historian/Archaeologist Interviews</option>
+                    <option value="communityForum">Community Discussion Forum</option>
+                    <option value="mobileApp">Mobile App</option>
+                </select>
+                <span id="futureFeatureError" class="error"></span>
+            </div>
+            
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+    </section>
+    
+    <!-- Footer (Restored to original content) -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>The Lost City Archive</h3>
+                <p>Dedicated to preserving the memory and knowledge of ancient lost cities and civilizations around the world.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="Home Page.html">Home</a></li>
+                    <li><a href="#">Explore</a></li>
+                    <li><a href="#">Timeline</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Research Papers</a></li>
+                    <li><a href="#">Educational Materials</a></li>
+                    <li><a href="#">Bibliography</a></li>
+                    <li><a href="#">Image Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#"><img src="images\Instagram_logo_2022.svg.png" width="20px" heig ht="20px"> Instagram</a></li>
+                    <li><a href="#"><img src="images\xlogo.png" width="20px" heig ht="20px"> Twitter</a></li>
+                    <li><a href="#"><img src="images\ytlogo.png" width="20px" heig ht="20px"> YouTube</a></li>
+                    <li><a href="#"><img src="images\facebooklogo.png" width="20px" heig ht="20px"> Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 The Lost City Archive. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('feedbackForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            let isValid = true;
+            
+            // Clear previous error messages
+            document.querySelectorAll('.error').forEach(el => el.textContent = '');
+            document.querySelectorAll('.error-border').forEach(el => el.classList.remove('error-border'));
+            
+            // Name validation (optional)
+            const name = document.getElementById('name').value.trim();
+            if (name && name.length < 2) {
+                document.getElementById('nameError').textContent = 'Name must be at least 2 characters';
+                document.getElementById('name').classList.add('error-border');
+                isValid = false;
+            }
+            
+            // Email validation (optional but must be valid if provided)
+            const email = document.getElementById('email').value.trim();
+            if (email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    document.getElementById('emailError').textContent = 'Please enter a valid email address';
+                    document.getElementById('email').classList.add('error-border');
+                    isValid = false;
+                }
+            }
+            
+            // Visitor type validation (required)
+            const visitorTypeSelected = document.querySelector('input[name="visitorType"]:checked');
+            if (!visitorTypeSelected) {
+                document.getElementById('visitorTypeError').textContent = 'Please select your visitor type';
+                isValid = false;
+            }
+            
+            // Liked most validation (required)
+            const likedMost = document.getElementById('likedMost').value.trim();
+            if (likedMost.length < 10) {
+                document.getElementById('likedMostError').textContent = 'Please provide at least 10 characters';
+                document.getElementById('likedMost').classList.add('error-border');
+                isValid = false;
+            }
+            
+            // Improvements validation (required)
+            const improvements = document.getElementById('improvements').value.trim();
+            if (improvements.length < 10) {
+                document.getElementById('improvementsError').textContent = 'Please provide at least 10 characters';
+                document.getElementById('improvements').classList.add('error-border');
+                isValid = false;
+            }
+            
+            // Future feature validation (required)
+            const futureFeature = document.getElementById('futureFeature').value;
+            if (!futureFeature) {
+                document.getElementById('futureFeatureError').textContent = 'Please select a feature';
+                document.getElementById('futureFeature').classList.add('error-border');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show success message
+                document.getElementById('successMessage').style.display = 'block';
+                // Optionally reset form after submission
+                document.getElementById('feedbackForm').reset();
+                // Scroll to success message
+                document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>

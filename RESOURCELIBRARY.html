@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Library</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400&display=swap');
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: #0c0c14;
+            background-image: url('https://static.vecteezy.com/system/resources/previews/038/974/334/non_2x/ai-generated-spooky-old-ruin-in-dark-forest-at-night-generated-by-ai-free-photo.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: rgba(46, 46, 62, 0.9);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        header h1 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        nav a {
+            color: #eee;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        nav a:hover {
+            color: #d4af37;
+        }
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: black;
+            margin: 30px 0;
+            text-align: center;
+        }
+        .library-container {
+            max-width: 900px;
+            margin: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        .resource-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .resource-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .resource-item h3 {
+            color: #d4af37;
+            margin: 0 0 10px;
+        }
+        .resource-item p {
+            margin: 0;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+        }
+        .modal-content {
+            background-color: #0f0f17;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+            color: #f1f1f1;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+        .close-btn {
+            color: #d4af37;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(10, 10, 20, 0.9);
+            padding: 40px 20px;
+            color: #999;
+        }
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        .footer-column h3 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-column a:hover {
+            color: #d4af37;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="Home Page.html">THE LOST CITY ARCHIVE</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="Home Page.html" class="active">Home</a></li>
+                <li><a href="Overview of Lost Cities.html">Profiles</a></li>
+                <li><a href="#">Map</a></li>
+                <li><a href="NEWSANDUPDATES.html">News and Updates</a></li>
+                <li><a href="#">Articles</a></li>
+                <li><a href="Artefacts.html">Artifacts</a></li>
+                <li><a href="About Us.html3">About</a></li>
+                <li><a href="FAQs page.html">FAQs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <h2>Resource Library</h2>
+    <div class="library-container">
+        <div class="resource-item">
+            <h3>Ancient Civilizations: A Historical Overview</h3>
+            <p>A deep dive into the rise and fall of ancient societies.</p>
+            <div class="details" style="display: none;">
+                From Mesopotamia to the Mayans, explore how ancient empires rose, governed, and eventually declined. This overview dives into the factors like climate, war, trade, and cultural evolution that shaped world history.
+            </div>
+        </div>
+        <div class="resource-item">
+            <h3>Archaeological Methods and Practices</h3>
+            <p>Understanding how experts uncover and preserve lost cities.</p>
+            <div class="details" style="display: none;">
+                Learn about excavation tools, dating techniques, site surveys, and preservation methods that archaeologists use to piece together ancient puzzles and reconstruct lost worlds.
+            </div>
+        </div>
+        <div class="resource-item">
+            <h3>The Role of Mythology in Lost Cities</h3>
+            <p>Examining legends that hint at hidden civilizations.</p>
+            <div class="details" style="display: none;">
+                Discover how myths and oral traditions serve as clues to real archaeological sites, and how modern interpretations are reshaping our understanding of historical narratives.
+            </div>
+        </div>
+        <div class="resource-item">
+            <h3>Ancient Engineering and Architecture</h3>
+            <p>Exploring the construction techniques of historical societies.</p>
+            <div class="details" style="display: none;">
+                From the pyramids to aqueducts, explore the ingenious techniques ancient civilizations used to build lasting monuments and infrastructure without modern tools.
+            </div>
+        </div>
+        <div class="resource-item">
+            <h3>Lost Scripts and Languages</h3>
+            <p>Insights into decoding the writing systems of ancient civilizations.</p>
+            <div class="details" style="display: none;">
+                Uncover the stories behind scripts like Linear A, Rongorongo, and Indus script—and the ongoing efforts to decipher their messages.
+            </div>
+        </div>
+        <div class="resource-item">
+            <h3>Underwater Cities and Their Mysteries</h3>
+            <p>Discoveries from beneath the ocean revealing sunken metropolises.</p>
+            <div class="details" style="display: none;">
+                Dive into tales of submerged cities from Dwarka to Thonis-Heracleion, and the technologies helping us uncover them today.
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="popupModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="popupTitle">Title</h3>
+            <p id="popupContent">Summary</p>
+            <p id="popupDetails" style="margin-top: 20px; font-size: 0.95rem; color: #bbb;"></p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>The Lost City Archive</h3>
+                <p>Dedicated to preserving the memory and knowledge of ancient lost cities and civilizations around the world.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="Home Page.html">Home</a></li>
+                    <li><a href="#">Explore</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Research Papers</a></li>
+                    <li><a href="#">Educational Materials</a></li>
+                    <li><a href="#">Bibliography</a></li>
+                    <li><a href="#">Image Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 The Lost City Archive. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const resourceItems = document.querySelectorAll('.resource-item');
+        const modal = document.getElementById('popupModal');
+        const titleElem = document.getElementById('popupTitle');
+        const contentElem = document.getElementById('popupContent');
+        const detailsElem = document.getElementById('popupDetails');
+
+        resourceItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const title = item.querySelector('h3').innerText;
+                const summary = item.querySelector('p').innerText;
+                const details = item.querySelector('.details').innerText;
+                titleElem.innerText = title;
+                contentElem.innerText = summary;
+                detailsElem.innerText = details;
+                modal.style.display = 'block';
+            });
+        });
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

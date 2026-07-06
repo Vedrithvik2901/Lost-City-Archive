@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancient Mythology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"> 
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0a081f;
+            color: white;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: radial-gradient(ellipse at center, #1a1a3a 0%, #0a081f 100%);
+        }
+
+        header {
+            padding: 2rem 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #e6e6e6;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+            text-shadow: 0 0 15px rgba(230, 230, 230, 0.5);
+            letter-spacing: 0.5em;
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+
+        .celestial-container {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .half-moon {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: transparent;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow:
+                50px 0 0 0 #f5f3cc,
+                0 0 60px rgba(245, 243, 204, 0.7);
+            z-index: 2;
+        }
+
+        .myth-item {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid #8a7fb0;
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 20px rgba(138, 127, 176, 0.4);
+            z-index: 3;
+        }
+
+        .myth-item.olympus { top: 15%; left: 50%; transform: translateX(-50%); }
+        .myth-item.atlantis { top: 25%; right: 20%; }
+        .myth-item.valhalla { top: 60%; right: 25%; }
+        .myth-item.odin { top: 60%; left: 25%; }
+        .myth-item.anubis { bottom: 15%; left: 50%; transform: translateX(-50%); }
+        .myth-item.quetzalcoatl { top: 25%; left: 20%; }
+
+        .myth-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .myth-item h3 {
+            position: absolute;
+            bottom: -40px;
+            color: #e6e6e6;
+            width: 100%;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            text-shadow: 0 0 5px black;
+            font-size: 1rem;
+        }
+
+        .myth-item:hover {
+            transform: scale(1.15);
+            border-color: #FFD700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+        }
+
+        .myth-item:hover h3 {
+            opacity: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .myth-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+        }
+
+        .myth-popup.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .popup-content {
+            background: #1a1a3a;
+            width: 80%;
+            max-width: 700px;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid #8a7fb0;
+            position: relative;
+            box-shadow: 0 0 30px rgba(138, 127, 176, 0.6);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .popup-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .popup-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid #FFD700;
+            margin-right: 1.5rem;
+        }
+
+        .popup-title {
+            color: #FFD700;
+            margin: 0;
+            font-size: 2rem;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .popup-text {
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .popup-section {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #8a7fb0;
+        }
+
+        .popup-section:last-child {
+            border-bottom: none;
+        }
+
+        .popup-section h3 {
+            color: #FFD700;
+            margin-top: 0;
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #8a7fb0;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .close-popup:hover {
+            transform: rotate(90deg);
+        }
+
+        /* New Content Section Styles */
+        .new-content-section {
+            padding: 3rem 0;
+            border-top: 1px solid #8a7fb0;
+            border-bottom: 1px solid #8a7fb0;
+            margin: 3rem auto;
+            max-width: 800px;
+        }
+
+        .content-items {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .content-item {
+            background: #1a1a2e;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #8a7fb0;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: #1a1a2e;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 3rem auto;
+            max-width: 600px;
+            border: 1px solid #8a7fb0;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            text-align: left;
+            padding-left: 1rem;
+        }
+
+        .quiz-question label {
+            display: block;
+            margin: 0.5rem 0;
+            cursor: pointer;
+        }
+
+        .quiz-question input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+
+       button[type="submit"] {
+            background: #8a7fb0;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background: #9d91c7;
+        }
+
+        #quizResults {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #252545;
+            border-radius: 5px;
+            text-align: left;
+        }
+
+        /* Audio Player Styles */
+        .audio-navigation {
+            text-align: center;
+            margin: 2rem 0 4rem;
+        }
+
+        .audio-controls {
+            display: inline-flex;
+            gap: 1rem;
+            align-items: center;
+            background: #1a1a2e;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            border: 1px solid #8a7fb0;
+        }
+
+        .audio-controls button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        #audioTitle {
+            font-style: italic;
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .half-moon {
+                width: 120px;
+                height: 120px;
+            }
+
+            .myth-item {
+                width: 80px;
+                height: 80px;
+            }
+
+            .myth-item.olympus { top: 10%; }
+            .myth-item.atlantis { top: 20%; right: 15%; }
+            .myth-item.valhalla { top: 50%; right: 20%; }
+            .myth-item.odin { top: 50%; left: 20%; }
+            .myth-item.anubis { bottom: 10%; }
+            .myth-item.quetzalcoatl { top: 20%; left: 15%; }
+
+            .popup-content {
+                width: 90%;
+                padding: 1.5rem;
+            }
+
+            .popup-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .popup-image {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+
+            .content-items {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                letter-spacing: 0.3em;
+            }
+            .home-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 30px;
+    padding: 8px 16px;
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    z-index: 1000;
+  }
+
+  .home-button:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+  }
+
+
+
+        }
+    </style>
+</head>
+<body>
+    <a href="homet.html" class="home-button">
+        <i class="fas fa-home"></i> Home
+      </a>
+    <div id="stars"></div>
+
+    <header>
+        <h1>Ancient Mythology</h1>
+        <p class="subtitle">Click any myth to explore its legend</p>
+    </header>
+
+    <div class="celestial-container">
+        <div class="half-moon"></div>
+
+        <div class="myth-item olympus" data-myth="olympus">
+            <img src="images/olympus.jpeg" alt="Mount Olympus">
+            <h3>Mount Olympus</h3>
+        </div>
+
+        <div class="myth-item atlantis" data-myth="atlantis">
+            <img src="images/Flux_Dev_Atlantis_CataclysmThe_sinking_of_Atlantis_at_twilight_0.jpeg" alt="Atlantis">
+            <h3>Atlantis</h3>
+        </div>
+
+        <div class="myth-item valhalla" data-myth="valhalla">
+            <img src="images/Flux_Dev_3_Valhalla_Feast_HallVast_Viking_mead_hall_in_Asgard__3.jpeg" alt="Valhalla">
+            <h3>Valhalla</h3>
+        </div>
+
+        <div class="myth-item odin" data-myth="odin">
+            <img src="images/Flux_Dev_A_mystical_and_enigmatic_scene_set_in_Asgard_yet_eeri_0.jpeg" alt="Odin">
+            <h3>Odin</h3>
+        </div>
+
+        <div class="myth-item anubis" data-myth="anubis">
+            <img src="images/Flux_Dev_5_Anubis_JudgementAnubis_conducting_the_weighing_of_t_0.jpeg" alt="Anubis">
+            <h3>Anubis</h3>
+        </div>
+
+        <div class="myth-item quetzalcoatl" data-myth="quetzalcoatl">
+            <img src="images/Flux_Dev_6_Quetzalcoatls_ReturnFeathered_serpent_god_Quetzalco_0.jpeg" alt="Quetzalcoatl">
+            <h3>Quetzalcoatl</h3>
+        </div>
+    </div>
+
+    <div class="myth-popup">
+        <div class="popup-content">
+            <button class="close-popup">×</button>
+            <div class="popup-header">
+                <img class="popup-image" src="" alt="">
+                <h2 class="popup-title"></h2>
+            </div>
+
+            <div class="popup-text">
+                <div class="popup-section">
+                    <h3>The Legend</h3>
+                    <p class="legend-text"></p>
+                </div>
+
+                <div class="popup-section">
+                    <h3>Historical Accounts</h3>
+                    <p class="history-text"></p>
+                </div>
+
+                <div class="popup-section">
+                    <h3>Cultural Significance</h3>
+                    <p class="culture-text"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Content Section -->
+    <section class="new-content-section">
+        <h2>Mythological Archives</h2>
+        <div class="content-items">
+            <div class="content-item" id="4m1">
+                <h3>Divine Pantheons</h3>
+                <p>Explore the hierarchy of gods across different mythologies and their domains of influence.</p>
+            </div>
+            <div class="content-item" id="4m2">
+                <h3>Creation Myths</h3>
+                <p>Discover how ancient cultures explained the origins of the world and humanity.</p>
+            </div>
+            <div class="content-item" id="4m3">
+                <h3>Heroic Journeys</h3>
+                <p>Legendary tales of demigods and heroes who shaped mythological history.</p>
+            </div>
+            <div class="content-item" id="4m4">
+                <h3>Afterlife Beliefs</h3>
+                <p>Compare how different cultures envisioned life after death and the soul's journey.</p>
+            </div>
+        </div>
+    </section>
+
+   <!-- Quiz Section -->
+    <div class="quiz-container">
+        <h3>Mythology Quiz</h3>
+        <form id="mythQuiz">
+            <div class="quiz-question">
+                <p>1. Which god sacrificed an eye for wisdom?</p>
+                <label><input type="radio" name="q1" value="a"> Zeus</label>
+                <label><input type="radio" name="q1" value="b"> Odin</label>
+                <label><input type="radio" name="q1" value="c"> Anubis</label>
+            </div>
+            <div class="quiz-question">
+                <p>2. What sank Atlantis according to legend?</p>
+                <label><input type="radio" name="q2" value="a"> Volcanic eruption</label>
+                <label><input type="radio" name="q2" value="b"> Earthquake and floods</label>
+                <label><input type="radio" name="q2" value="c"> Invasion by enemies</label>
+            </div>
+            <div class="quiz-question">
+                <p>3. Quetzalcoatl is associated with:</p>
+                <label><input type="radio" name="q3" value="a"> The sun</label>
+                <label><input type="radio" name="q3" value="b"> Feathered Serpent</label>
+                <label><input type="radio" name="q3" value="c"> War</label>
+            </div>
+            <!-- New Quiz Questions -->
+            <div class="quiz-question">
+                <p>4. What is Valhalla?</p>
+                <label><input type="radio" name="q4" value="a"> Greek City</label>
+                <label><input type="radio" name="q4" value="b"> Viking Heaven</label>
+                <label><input type="radio" name="q4" value="c"> Egyptian underworld</label>
+            </div>
+            <div class="quiz-question">
+                <p>5.  Who is the ruler of Mount Olympus?</p>
+                <label><input type="radio" name="q5" value="a"> Odin</label>
+                <label><input type="radio" name="q5" value="b"> Zeus</label>
+                <label><input type="radio" name="q5" value="c"> Anubis</label>
+            </div>
+            <div class="quiz-question">
+                <p>6. Which animal is Anubis typically associated with?</p>
+                <label><input type="radio" name="q6" value="a"> Cat</label>
+                <label><input type="radio" name="q6" value="b"> Jackal</label>
+                <label><input type="radio" name="q6" value="c"> Eagle</label>
+            </div>
+            <div class="quiz-question">
+                <p>7. Which mythology does Odin belong to?</p>
+                <label><input type="radio" name="q7" value="a"> Egyptian</label>
+                <label><input type="radio" name="q7" value="b"> Norse</label>
+                <label><input type="radio" name="q7" value="c"> Greek</label>
+            </div>
+            <div class="quiz-question">
+                <p>8. What is Quetzalcoatl known for?</p>
+                <label><input type="radio" name="q8" value="a"> Sun god</label>
+                <label><input type="radio" name="q8" value="b"> Feathered serpent god</label>
+                <label><input type="radio" name="q8" value="c"> God of the Dead</label>
+            </div>
+
+            <button type="submit">Submit Answers</button>
+        </form>
+
+        <div id="quizResults"></div>
+        <button id="resetQuiz">Reset Quiz</button>
+    </div>
+
+    <!-- Audio Navigation -->
+    <div class="audio-navigation">
+        <h3>Myth Audio Stories</h3>
+        <div class="audio-controls">
+            <button id="playAudio">▶️ Play</button>
+            <button id="nextAudio">⏩ Next</button>
+            <span id="audioTitle">Select a story to begin</span>
+        </div>
+        <audio id="mythAudio" hidden></audio>
+    </div>
+
+    <script>
+        // Create stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 200;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const size = Math.random() * 3;
+                const duration = Math.random() * 10 + 5;
+
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.setProperty('--duration', `${duration}s`);
+
+                starsContainer.appendChild(star);
+            }
+        }
+
+        createStars();
+
+        // Myth Popup Functionality
+        const mythItems = document.querySelectorAll('.myth-item');
+        const mythPopup = document.querySelector('.myth-popup');
+        const closePopup = document.querySelector('.close-popup');
+        const popupImage = document.querySelector('.popup-image');
+        const popupTitle = document.querySelector('.popup-title');
+        const legendText = document.querySelector('.legend-text');
+        const historyText = document.querySelector('.history-text');
+        const cultureText = document.querySelector('.culture-text');
+
+        const mythData = {
+            olympus: {
+                imageUrl: "images/olympus.jpeg",
+                title: "Mount Olympus",
+                legend: "Mount Olympus is the legendary home of the Greek gods, towering above the mortal realm. It is seen as a sacred peak enveloped in myth, where Zeus reigns supreme and the gods feast on ambrosia.",
+                history: "Historically, Mount Olympus is the highest mountain in Greece, playing a significant role in ancient Greek culture and mythology. It was often depicted in art and literature as the majestic abode of the gods.",
+                culture: "Culturally, Olympus represents the divine authority and spiritual center of the ancient Greek world. The Olympic Games were held in its honor, and stories of the gods continue to inspire art, literature, and film."
+            },
+            atlantis: {
+                imageUrl: "images/Flux_Dev_Atlantis_CataclysmThe_sinking_of_Atlantis_at_twilight_0.jpeg",
+                title: "Atlantis",
+                legend: "Atlantis is a legendary island civilization, described by Plato as an advanced society that was submerged in the Atlantic Ocean after falling out of favor with the gods due to their hubris and attempts to conquer Athens.",
+                history: "Historically, the idea of Atlantis has captured imaginations, leading to countless expeditions and theories about its location and existence. Some believe it was a real place, while others view it as a philosophical allegory.",
+                culture: "Culturally, Atlantis symbolizes the potential and perils of advanced civilizations, and its story serves as a cautionary tale about the consequences of corruption and the cyclical nature of history."
+            },
+            valhalla: {
+                imageUrl: "images/Flux_Dev_3_Valhalla_Feast_HallVast_Viking_mead_hall_in_Asgard__3.jpeg",
+                title: "Valhalla",
+                legend: "Valhalla is the majestic hall of the Norse god Odin, where valiant warriors who die in battle are brought to feast and fight eternally. It represents the Viking ideals of courage, honor, and the promise of an eternal afterlife.",
+                history: "Historically, Valhalla reflects the Norse beliefs about death and the afterlife, emphasizing the importance of bravery and combat in Viking society. It was a central theme in Norse sagas and poetry.",
+                culture: "Culturally, Valhalla embodies the Viking spirit of adventure and the pursuit of glory. It continues to influence literature, music, and art, representing the ultimate reward for those who live and die as warriors."
+            },
+            odin: {
+                imageUrl: "images/Flux_Dev_A_mystical_and_enigmatic_scene_set_in_Asgard_yet_eeri_0.jpeg",
+                title: "Odin",
+                legend: "Odin is the Allfather and chief god in Norse mythology, known for his wisdom, magic, and mastery of war. He sacrificed an eye in the Well of Mimir to gain insight and leads the Wild Hunt across the skies.",
+                history: "Historically, Odin was worshiped as a central figure in Norse paganism, with rituals and sacrifices performed in his honor. He represents the complex nature of the divine, blending wisdom with power.",
+                culture: "Culturally, Odin symbolizes the pursuit of knowledge and the importance of leadership. He remains a prominent figure in modern interpretations of Norse mythology, inspiring various forms of art and entertainment."
+            },
+            anubis: {
+                imageUrl: "images/Flux_Dev_5_Anubis_JudgementAnubis_conducting_the_weighing_of_t_0.jpeg",
+                title: "Anubis",
+                legend: "Anubis is the ancient Egyptian god of funerals and embalming, guiding souls through the afterlife. He is depicted with the head of a jackal, overseeing the weighing of the heart ceremony to determine one's worthiness.",
+                history: "Historically, Anubis played a crucial role in Egyptian religious practices, ensuring the proper preparation of the deceased for their journey into the underworld. His imagery is found throughout Egyptian tombs and temples.",
+                culture: "Culturally, Anubis represents the mystery and sanctity of death, symbolizing the eternal cycle of life and rebirth. He continues to be a recognizable figure in popular culture, often associated with ancient Egyptian mysticism."
+            },
+            quetzalcoatl: {
+                imageUrl: "images/Flux_Dev_6_Quetzalcoatls_ReturnFeathered_serpent_god_Quetzalco_0.jpeg",
+                title: "Quetzalcoatl",
+                legend: "Quetzalcoatl is the feathered serpent deity of Mesoamerican cultures, revered as a god of wisdom, learning, and the arts. He represents the union of the earthly and divine, promoting balance and harmony in the world.",
+                history: "Historically, Quetzalcoatl was a significant figure in the religious beliefs of the Aztec and Mayan civilizations, with temples and ceremonies dedicated to his worship. He was associated with agriculture, creation, and the calendar.",
+                culture: "Culturally, Quetzalcoatl embodies the potential for spiritual growth and the importance of knowledge and creativity. His image remains a symbol of Mesoamerican heritage, inspiring art, literature, and philosophical reflection."
+            }
+        };
+
+        mythItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const mythName = item.dataset.myth;
+                const data = mythData[mythName];
+
+                popupImage.src = data.imageUrl;
+                popupTitle.textContent = data.title;
+                legendText.textContent = data.legend;
+                historyText.textContent = data.history;
+                cultureText.textContent = data.culture;
+
+                mythPopup.classList.add('active');
+            });
+        });
+
+        closePopup.addEventListener('click', () => {
+            mythPopup.classList.remove('active');
+        });
+
+        // Audio Player Functionality
+        const mythAudio = document.getElementById('mythAudio');
+        const playAudioButton = document.getElementById('playAudio');
+        const nextAudioButton = document.getElementById('nextAudio');
+        const audioTitle = document.getElementById('audioTitle');
+
+        const audioTracks = [
+            { title: "anibus", src: "images/audio/anibus.mp3" },
+            { title: "The Mystery of Atlantis", src: "images/audio/atlantis.mp3" },
+            { title: "Valhalla's Glory", src: "images/audio/odin.mp3" }
+        ];
+
+        let currentTrackIndex = 0;
+
+        function loadTrack(index) {
+            mythAudio.src = audioTracks[index].src;
+            audioTitle.textContent = audioTracks[index].title;
+        }
+
+        loadTrack(currentTrackIndex);
+
+        playAudioButton.addEventListener('click', () => {
+            if (mythAudio.paused) {
+                mythAudio.play();
+                playAudioButton.textContent = '⏸ Pause';
+            } else {
+                mythAudio.pause();
+                playAudioButton.textContent = '▶️ Play';
+            }
+        });
+
+        nextAudioButton.addEventListener('click', () => {
+            currentTrackIndex = (currentTrackIndex + 1) % audioTracks.length;
+            loadTrack(currentTrackIndex);
+            mythAudio.play();
+            playAudioButton.textContent = '⏸ Pause';
+        });
+
+        mythAudio.addEventListener('ended', () => {
+            currentTrackIndex = (currentTrackIndex + 1) % audioTracks.length;
+            loadTrack(currentTrackIndex);
+            mythAudio.play();
+            playAudioButton.textContent = '⏸ Pause';
+        });
+
+        // Quiz Functionality
+        const quizForm = document.getElementById('mythQuiz');
+        const quizResults = document.getElementById('quizResults');
+        const resetQuizButton = document.getElementById('resetQuiz');
+
+        // Correct answers
+        const correctAnswers = {
+            q1: 'b', // Odin
+            q2: 'b', // Earthquake and floods
+            q3: 'b', // Feathered Serpent
+            q4: 'b', // Viking Heaven
+            q5: 'b', // Zeus
+            q6: 'b', // Jackal
+            q7: 'b', // Norse
+            q8: 'b'  // Feathered serpent god
+        };
+
+        quizForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            let score = 0;
+            let resultsText = "<p>Correct answers:</p><ul>";
+            let allCorrect = true;
+
+            // Check if each question has been answered
+            for (let i = 1; i <= 8; i++) {
+                const questionName = `q${i}`;
+                const selectedAnswer = document.querySelector(`input[name="${questionName}"]:checked`);
+
+                if (!selectedAnswer) {
+                    alert("Please answer all quiz questions.");
+                    return;
+                }
+
+                if (selectedAnswer.value === correctAnswers[questionName]) {
+                    score++;
+                    resultsText += `<li>Question ${i}: Correct!</li>`;
+                } else {
+                    resultsText += `<li>Question ${i}: Incorrect. Correct answer is ${correctAnswers[questionName]}.</li>`;
+                    allCorrect = false;
+                }
+            }
+
+            resultsText += "</ul>";
+
+            if (allCorrect) {
+                resultsText += "<p>Fantastic! You got full marks!</p>";
+            } else {
+                resultsText += "<p>Interesting answers! Check the myths for more insights.</p>";
+            }
+
+            quizResults.innerHTML = `You scored ${score} out of 8!<br>${resultsText}`;
+            quizResults.style.display = 'block';
+        });
+
+        resetQuizButton.addEventListener('click', function() {
+            quizForm.reset();
+            quizResults.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

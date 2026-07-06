@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>News & Updates</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400&display=swap');
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: #0c0c14;
+            background-image: url('https://static.vecteezy.com/system/resources/previews/038/974/334/non_2x/ai-generated-spooky-old-ruin-in-dark-forest-at-night-generated-by-ai-free-photo.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: rgba(46, 46, 62, 0.9);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            color: #eee;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: black;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .news-container {
+            max-width: 900px;
+            margin: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .news-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .news-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .news-item h3 {
+            color: #d4af37;
+            margin: 0 0 5px;
+        }
+
+        .news-item .author {
+            font-size: 0.9rem;
+            color: #bbb;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .news-item time {
+            display: block;
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+
+        .news-item p {
+            margin: 0;
+        }
+
+        /* View More Button */
+        .view-more {
+        text-align: center;
+        margin: 40px 0;
+        }
+        .view-more button {
+            background-color: #d4af37;
+            color: #0c0c14;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-family: 'Cinzel', serif;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .view-more button:hover {
+            background-color: #b8952f;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(10, 10, 20, 0.9);
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #d4af37;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(12, 12, 20, 0.95);
+        }
+
+        .modal-content {
+            background-color: #1a1a2e;
+            margin: 5% auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 700px;
+            color: #e0e0e0;
+            border-radius: 10px;
+        }
+
+        .modal-content h3 {
+            color: #d4af37;
+        }
+
+        .modal-content .author {
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        .modal-content time {
+            font-size: 0.8rem;
+            color: #aaa;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .close {
+            color: #d4af37;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+          <a href="Home Page.html"><h1>THE LOST CITY ARCHIVE</h1>
+        </nav>
+        <nav>
+            <a href="Home Page.html">Home</a>
+            <a href="COMMUNITYFORUM.html">Community</a>
+            <a href="Interactive World map.html">Map</a>
+            <a href="homet.html">Articles</a>
+            <a href="About us.html">About</a>
+        </nav>
+    </header>
+
+    <h2>News & Updates</h2>
+    <div class="news-container">
+        <div class="news-item" onclick="showModal('article1')">
+            <h3>New Discoveries in Egypt</h3>
+            <span class="author">By Albus Dumbledore</span>
+            <time>Published on April 2, 2025</time>
+            <p>Archaeologists have unearthed a previously unknown chamber beneath the Great Pyramid...</p>
+        </div>
+        <div class="news-item" onclick="showModal('article2')">
+            <h3>Lost City Found in the Pacific</h3>
+            <span class="author">By Prof. McGonagall</span>
+            <time>Published on March 29, 2025</time>
+            <p>Submarine drones have discovered ruins of a sunken city near Micronesia...</p>
+        </div>
+        <div class="news-item" onclick="showModal('article3')">
+            <h3>Virtual Exhibit Launch</h3>
+            <span class="author">By Severus Snape</span>
+            <time>Published on March 20, 2025</time>
+            <p>Our digital museum now features interactive models of Troy, Babylon, and Atlantis...</p>
+        </div>
+        <div class="news-item" onclick="showModal('article4')">
+            <h3>Excavation Begins in Andes Mountains</h3>
+            <span class="author">By Harry potter</span>
+            <time>Published on March 15, 2025</time>
+            <p>Explorers begin excavation of a suspected Incan temple complex in the Andes...</p>
+        </div>
+        <div class="news-item" onclick="showModal('article5')">
+            <h3>Ancient Scrolls Deciphered</h3>
+            <span class="author">By Prof. Hagrid</span>
+            <time>Published on March 10, 2025</time>
+            <p>Cryptographers have translated scrolls found near Byblos revealing Bronze Age trade routes...</p>
+        </div>
+        <div class="news-item" onclick="showModal('article6')">
+            <h3>Sunken Temples of the Nile</h3>
+            <span class="author">By Hermione Granger</span>
+            <time>Published on April 5, 2025</time>
+            <p>Submerged temples found in the Nile may be part of a long-lost river city...</p>
+        </div>
+        <div class="news-item" onclick="showModal('article7')">
+            <h3>Mayan Calendar Revisited</h3>
+            <span class="author">By Ronald Weasley</span>
+            <time>Published on April 4, 2025</time>
+            <p>New readings of Mayan glyphs suggest a revised understanding of their cosmology...</p>
+        </div>
+        <div class="news-item" onclick="showModal('article8')">
+            <h3>New Petroglyphs in Australia</h3>
+            <span class="author">By Sirius Black</span>
+            <time>Published on April 1, 2025</time>
+            <p>Carvings in Northern Australia hint at a sky-people mythology in Aboriginal legends...</p>
+        </div>
+    </div>
+
+    <div class="view-more">
+        <a href="NEWSLETTERSIGNUPFORM.html">
+            <button>Click to sign up for our newsletter</button>
+        </a>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>The Lost City Archive</h3>
+                <p>Dedicated to preserving the memory and knowledge of ancient lost cities and civilizations around the world.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="Home Page.html">Home</a></li>
+                    <li><a href="#">Explore</a></li>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Research Papers</a></li>
+                    <li><a href="#">Educational Materials</a></li>
+                    <li><a href="#">Bibliography</a></li>
+                    <li><a href="#">Image Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                    <li><a href="#">Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 The Lost City Archive. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Article Modals -->
+    <div id="article1" class="modal"><div class="modal-content"><span class="close" onclick="hideModal('article1')">&times;</span><h3>New Discoveries in Egypt</h3><span class="author">By Dr. Lina Marquez</span><time>Published on April 2, 2025</time><p>Archaeologists have unearthed a previously unknown chamber beneath the Great Pyramid. Researchers believe it may hold key insights into ancient burial rituals and elite society beliefs of the Old Kingdom.</p></div></div>
+
+    <div id="article2" class="modal"><div class="modal-content"><span class="close" onclick="hideModal('article2')">&times;</span><h3>Lost City Found in the Pacific</h3><span class="author">By Simon Gray</span><time>Published on March 29, 2025</time><p>Submarine drones have discovered ruins of what appears to be a sunken city near Micronesia. Preliminary carbon dating puts its age at over 6,000 years, suggesting an advanced maritime society.</p></div></div>
+
+    <div id="article3" class="modal"><div class="modal-content"><span class="close" onclick="hideModal('article3')">&times;</span><h3>Virtual Exhibit Launch</h3><span class="author">By Aisha Rami</span><time>Published on March 20, 2025</time><p>Our digital museum now features interactive models of legendary cities like Troy, Babylon, and Atlantis. Visit our gallery for a guided virtual tour narrated by historical experts.</p></div></div>
+
+    <div id="article4" class="modal"><div class="modal-content"><span class="close" onclick="hideModal('article4')">&times;</span><h3>Excavation Begins in Andes Mountains</h3><span class="author">By Dr. Emilio Chavez</span><time>Published on March 15, 2025</time><p>Explorers begin excavation of a suspected Incan temple complex buried deep in the Andes. Locals believe it may be linked to the legend of El Dorado, and golden artifacts have already been recovered.</p></div></div>
+
+    <div id="article5" class="modal"><div class="modal-content"><span class="close" onclick="hideModal('article5')">&times;</span><h3>Ancient Scrolls Deciphered</h3><span class="author">By Prof. Noura Al-Khatib</span><time>Published on March 10, 2025</time><p>Cryptographers at the University of Alexandria have successfully translated scrolls found near Byblos, shedding new light on Bronze Age trade routes and maritime navigation techniques.</p></div></div>
+
+    <div id="article6" class="modal"><div class="modal-content"><span class="close" onclick="hideModal('article6')">&times;</span><h3>Sunken Temples of the Nile</h3><span class="author">By Dr. Layla Hassan</span><time>Published on April 5, 2025</time><p>Divers in the Nile have discovered submerged temples believed to be part of a long-lost river city. Artifacts recovered include ceremonial masks and hieroglyphic inscriptions suggesting a royal cult dedicated to Hapi.</p></div></div>
+
+    <div id="article7" class="modal"><div class="modal-content"><span class="close" onclick="hideModal('article7')">&times;</span><h3>Mayan Calendar Revisited</h3><span class="author">By Prof. Miguel Ortega</span><time>Published on April 4, 2025</time><p>A new interpretation of Mayan glyphs suggests an alternative reading of their timekeeping systems and cosmology. A new cosmic cycle may have begun in 2023.</p></div></div>
+
+    <div id="article8" class="modal"><div class="modal-content"><span class="close" onclick="hideModal('article8')">&times;</span><h3>New Petroglyphs in Australia</h3><span class="author">By Tara Wills</span><time>Published on April 1, 2025</time><p>Ancient carvings found in Northern Australia may be linked to stories of a 'sky people' in Aboriginal mythologies. Researchers are working with local communities to interpret the art and its cosmic significance.</p></div></div>
+
+    <script>
+        function showModal(id) {
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function hideModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll(".modal");
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

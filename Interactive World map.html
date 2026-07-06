@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost Cities & Civilizations Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0c0c14;
+      color: #e0e0e0;
+    }
+    header {
+      background-color: #1a1a2e;
+      padding: 20px;
+      text-align: center;
+      color: #d4af37;
+      font-size: 2rem;
+      font-family: 'Cinzel', serif;
+      border-bottom: 2px solid #d4af37;
+    }
+    #map {
+      height: 90vh;
+      width: 100%;
+    }
+    .leaflet-popup-content h3 {
+      margin-top: 0;
+      color: #d4af37;
+    }
+    .leaflet-popup-content p {
+      margin: 5px 0;
+      font-size: 0.95rem;
+    }
+    .leaflet-popup-content img {
+      margin-top: 10px;
+      width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>The Lost City Archive: Interactive Map</header>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script>
+    const lostSites = [
+      {
+        name: "Pompeii",
+        coords: [40.7461, 14.4989],
+        type: "city",
+        era: "7th-6th century BCE - 79 CE",
+        image: "images/pompeii.avif",
+        facts: [
+          "Preserved under volcanic ash from Mount Vesuvius",
+          "Contains well-preserved Roman architecture",
+          "Reveals daily life through preserved artifacts",
+          "Destroyed in 79 CE eruption",
+          "Had advanced water systems",
+          "Featured public baths and amphitheater",
+          "Contains famous plaster body casts",
+          "Excavations began in 1748",
+          "UNESCO World Heritage Site",
+          "Had a complex street grid system"
+        ],
+        lat: 40.7461,
+        lng: 14.4989
+      },
+      {
+        name: "Dwaraka",
+        coords: [22.2446, 68.9685],
+        type: "city",
+        era: "1500 BCE (mythological dating)",
+        image: "images/dwarka.jpg",
+        facts: [
+          "Mythical city from Hindu scriptures",
+          "Associated with Lord Krishna",
+          "Underwater archaeological findings",
+          "Mentioned in Mahabharata",
+          "Believed submerged after Krishna's death",
+          "Marine excavations since 1983",
+          "Shows evidence of ancient port",
+          "Stone anchors found underwater",
+          "Multi-layered settlement evidence",
+          "Protected by ASI as heritage site"
+        ],
+        lat: 22.2446,
+        lng: 68.9685
+      },
+      {
+        name: "Lothal",
+        coords: [22.5215, 72.2478],
+        type: "city",
+        era: "2400-1900 BCE",
+        image: "images/lothal.jpeg",
+        facts: [
+          "Indus Valley port city",
+          "World's earliest known dock",
+          "Advanced drainage systems",
+          "Bead-making factories",
+          "Precise weight measurements",
+          "Fire altars found on site",
+          "Division into citadel and lower town",
+          "Evidence of rice cultivation",
+          "Marine trade with Mesopotamia",
+          "Declined due to flooding"
+        ],
+        lat: 22.5215,
+        lng: 72.2478
+      },
+      {
+        name: "Kalibangan",
+        coords: [29.4700, 74.1300],
+        type: "city",
+        era: "2500-1750 BCE",
+        image: "images/kalibangan.jpeg",
+        facts: [
+          "Indus Valley fortified city",
+          "Evidence of plowed fields",
+          "Fire altars in every house",
+          "Dual citadel architecture",
+          "World's earliest attested plowed field",
+          "Lower town with grid pattern",
+          "Evidence of earthquake damage",
+          "Seals with Indus script",
+          "Burial urns found on site",
+          "Advanced water management"
+        ],
+        lat: 29.4700,
+        lng: 74.1300
+      },
+      {
+        name: "Carral",
+        coords: [-9.4864, -78.2236],
+        type: "city",
+        era: "2600-2000 BCE",
+        image: "images/carral.jpg",
+        facts: [
+          "Oldest city in the Americas",
+          "Part of Norte Chico civilization",
+          "Pyramid complex architecture",
+          "No evidence of warfare",
+          "Quipu knot recording system",
+          "Advanced acoustics in amphitheater",
+          "Agricultural surplus economy",
+          "Trade with coastal communities",
+          "Monumental public architecture",
+          "Evidence of ritual drug use"
+        ],
+        lat: -9.4864,
+        lng: -78.2236
+      },
+      {
+        name: "Machu Picchu",
+        coords: [-13.1631, -72.5450],
+        type: "city",
+        era: "15th century CE",
+        image: "images/machu pichu.jpeg",
+        facts: [
+          "Inca citadel in Andes",
+          "Built without mortar (ashlar masonry)",
+          "Astronomical alignment structures",
+          "Terrace farming systems",
+          "Sacred religious site",
+          "Hidden from Spanish conquistadors",
+          "Rediscovered in 1911",
+          "UNESCO World Heritage Site",
+          "150+ buildings in complex",
+          "Advanced water drainage system"
+        ],
+        lat: -13.1631,
+        lng: -72.5450
+      },
+      {
+        name: "Petra",
+        coords: [30.3286, 35.4419],
+        type: "city",
+        era: "312 BCE - 106 CE",
+        image: "images/petra.jpg",
+        facts: [
+          "Rock-cut Nabatean city",
+          "Famous Treasury (Al-Khazneh)",
+          "Water conduit system",
+          "Caravan trade center",
+          "Roman annexation in 106 CE",
+          "Earthquake damage in 363 CE",
+          "Rediscovered in 1812",
+          "Film location for Indiana Jones",
+          "Sophisticated dam systems",
+          "Over 800 carved monuments"
+        ],
+        lat: 30.3286,
+        lng: 35.4419
+      },
+      {
+        name: "Taxila",
+        coords: [33.7447, 72.7889],
+        type: "city",
+        era: "1000 BCE - 500 CE",
+        image: "images/taxila.jpg",
+        facts: [
+          "Ancient center of learning",
+          "Persian, Greek, and Buddhist influences",
+          "Taxila University site",
+          "Gandhara art center",
+          "Strategic Silk Road location",
+          "Alexander's conquest site",
+          "Multiple settlement layers",
+          "Buddhist stupa architecture",
+          "Kharoshthi script usage",
+          "Declined after Hunnic invasions"
+        ],
+        lat: 33.7447,
+        lng: 72.7889
+      },
+      {
+        name: "Mohenjo Daro",
+        coords: [27.3292, 68.1389],
+        type: "city",
+        era: "2500-1900 BCE",
+        image: "images/mohenjo daro.webp",
+        facts: [
+          "Indus Valley metropolis",
+          "Grid-pattern urban planning",
+          "Great Bath structure",
+          "Advanced drainage systems",
+          "Standardized brick sizes",
+          "Public water wells",
+          "Seals with undeciphered script",
+          "No evidence of royal palaces",
+          "Possible egalitarian society",
+          "Mysterious abandonment"
+        ],
+        lat: 27.3292,
+        lng: 68.1389
+      },
+      {
+        name: "Babylon",
+        coords: [32.5364, 44.4208],
+        type: "city",
+        era: "1894-539 BCE",
+        image: "images/ishtar.jpeg",
+        facts: [
+          "Hammurabi's Code origin",
+          "Hanging Gardens wonder",
+          "Ishtar Gate with glazed bricks",
+          "Ziggurat of Marduk temple",
+          "Astronomical diary records",
+          "Cuneiform tablet archives",
+          "Nebuchadnezzar II's capital",
+          "Conquered by Cyrus the Great",
+          "Mentioned in biblical texts",
+          "UNESCO World Heritage Site"
+        ],
+        lat: 32.5364,
+        lng: 44.4208
+      },
+      {
+        name: "Carthage",
+        coords: [36.8529, 10.3233],
+        type: "city",
+        era: "814-146 BCE",
+        image: "images/carthage.jpg",
+        facts: [
+          "Phoenician trade empire",
+          "Punic Wars with Rome",
+          "Hannibal's elephant army",
+          "Circular naval harbor",
+          "Child sacrifice controversy",
+          "Sophoniba's tragic story",
+          "Roman salt plowing myth",
+          "Tophet burial grounds",
+          "Mosaic art traditions",
+          "UNESCO World Heritage Site"
+        ],
+        lat: 36.8529,
+        lng: 10.3233
+      },
+      {
+        name: "Angkor",
+        coords: [13.4125, 103.8670],
+        type: "city",
+        era: "9th-15th century CE",
+        image: "images/angkor.webp",
+        facts: [
+          "Largest pre-industrial city",
+          "Angkor Wat temple complex",
+          "Baray water reservoirs",
+          "Theravada Buddhist center",
+          "Sanskrit inscriptions",
+          "Bas-relief gallery walls",
+          "Sandstone construction",
+          "Zhou Daguan's 13th c. account",
+          "Jungle reclamation ongoing",
+          "UNESCO World Heritage Site"
+        ],
+        lat: 13.4125,
+        lng: 103.8670
+      },
+      {
+        name: "Mesopotamia",
+        coords: [33.2232, 43.6793],
+        type: "civilization",
+        era: "4000 BCE - 539 BCE",
+        image: "images/mesopotamia.jpeg",
+        facts: [
+          "Cradle of civilization",
+          "Invented cuneiform writing",
+          "First cities (Ur, Babylon)",
+          "Hammurabi's legal code",
+          "Ziggurat architecture",
+          "Epic of Gilgamesh",
+          "Astronomy & mathematics",
+          "Wheel invention",
+          "Irrigation pioneers",
+          "Fell to Persian Empire"
+        ],
+        lat: 33.2232,
+        lng: 43.6793
+      },
+      {
+        name: "Indus Valley",
+        coords: [27.7228, 68.8238],
+        type: "civilization",
+        era: "3300 BCE - 1300 BCE",
+        image: "images/indusvalley.jpeg",
+        facts: [
+          "Planned cities (grid system)",
+          "Advanced drainage systems",
+          "Undeciphered script",
+          "Standardized weights",
+          "Great Bath structure",
+          "Cotton cultivation",
+          "Marine trade networks",
+          "No evidence of warfare",
+          "Possible egalitarianism",
+          "Mysterious decline"
+        ],
+        lat: 27.7228,
+        lng: 68.8238
+      },
+      {
+        name: "Ancient Egypt",
+        coords: [26.8206, 30.8025],
+        type: "civilization",
+        era: "3100 BCE - 332 BCE",
+        image: "images/egypt.jpg",
+        facts: [
+          "Nile River civilization",
+          "Pyramid builders",
+          "Hieroglyphic writing",
+          "Mummification practices",
+          "Pharaonic dynasties",
+          "Rosetta Stone",
+          "Advanced mathematics",
+          "Solar calendar",
+          "Polytheistic religion",
+          "Conquered by Alexander"
+        ],
+        lat: 26.8206,
+        lng: 30.8025
+      },
+      {
+        name: "Ancient Chinese",
+        coords: [35.8617, 104.1954],
+        type: "civilization",
+        era: "2070 BCE - 220 CE",
+        image: "images/china.jpg",
+        facts: [
+          "Xia-Shang-Zhou dynasties",
+          "Silk production",
+          "Confucian philosophy",
+          "Great Wall construction",
+          "Terracotta Army",
+          "Paper invention",
+          "Mandate of Heaven",
+          "Oracle bone script",
+          "Bronze casting mastery",
+          "Silk Road trade"
+        ],
+        lat: 35.8617,
+        lng: 104.1954
+      },
+      {
+        name: "Maya",
+        coords: [17.2534, -89.1358],
+        type: "civilization",
+        era: "2000 BCE - 900 CE",
+        image: "images/maya.png",
+        facts: [
+          "Calendar system",
+          "Hieroglyphic writing",
+          "Step pyramids",
+          "Astronomical knowledge",
+          "Cacao currency",
+          "City-states network",
+          "Ballgame ritual",
+          "Drought collapse theory",
+          "Sacred cenotes",
+          "Mathematical zero concept"
+        ],
+        lat: 17.2534,
+        lng: -89.1358
+      },
+      {
+        name: "Inca",
+        coords: [-13.1631, -72.5450],
+        type: "civilization",
+        era: "1438-1533 CE",
+        image: "images/inca.jpg",
+        facts: [
+          "Andes mountain empire",
+          "Quipu recording system",
+          "Road network (40,000 km)",
+          "Terrace farming",
+          "Stone masonry mastery",
+          "Sun worship religion",
+          "Spanish conquest",
+          "Cuzco capital",
+          "Suspension bridges",
+          "Mita labor system"
+        ],
+        lat: -13.1631,
+        lng: -72.5450
+      },
+      {
+        name: "Khmer",
+        coords: [13.4125, 103.8670],
+        type: "civilization",
+        era: "802-1431 CE",
+        image: "images/khmer2.jpg",
+        facts: [
+          "Angkor Wat temple",
+          "Baray water management",
+          "Devaraja god-king concept",
+          "Sanskrit inscriptions",
+          "Theravada Buddhism",
+          "Sandstone architecture",
+          "Naval warfare prowess",
+          "Rice surplus economy",
+          "Jayavarman VII's reign",
+          "Climate change collapse"
+        ],
+        lat: 13.4125,
+        lng: 103.8670
+      },
+      {
+        name: "Carthage",
+        coords: [36.8529, 10.3233],
+        type: "civilization",
+        era: "814-146 BCE",
+        image: "images/carthage1.jpeg",
+        facts: [
+          "Phoenician colony",
+          "Mediterranean trade empire",
+          "Hannibal's Alps crossing",
+          "Punic Wars with Rome",
+          "Circular naval harbor",
+          "Mago's agriculture manual",
+          "Child sacrifice debate",
+          "Punic language",
+          "Glass production",
+          "Roman destruction"
+        ],
+        lat: 36.8529,
+        lng: 10.3233
+      },
+      {
+        name: "Nabatean",
+        coords: [30.3286, 35.4419],
+        type: "civilization",
+        era: "312 BCE - 106 CE",
+        image: "images/nabatean.webp",
+        facts: [
+          "Petra rock city",
+          "Incense trade monopoly",
+          "Water harvesting systems",
+          "Arabic script precursor",
+          "Roman annexation",
+          "Dams & cisterns",
+          "Camel caravans",
+          "Multicultural society",
+          "Terracotta pipe system",
+          "Earthquake decline"
+        ],
+        lat: 30.3286,
+        lng: 35.4419
+      }
+    ];
+
+    const map = L.map('map').setView([20, 0], 2);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    lostSites.forEach(site => {
+      const markerColor = site.type === 'city' ? 'red' : 'blue';
+
+      const marker = L.circleMarker([site.lat, site.lng], {
+        color: markerColor,
+        radius: 8,
+        fillOpacity: 0.7
+      }).addTo(map);
+
+      let popupContent = `
+        <div style="max-width: 250px;">
+          <h3>${site.name}</h3>
+          <p><strong>Era:</strong> ${site.era}</p>
+          <p>${site.facts.join("<br>")}</p>
+          <img src="${site.image}" alt="${site.name}" style="width: 200px;"/>
+        </div>
+      `;
+      marker.bindPopup(popupContent);
+    });
+  </script>
+</body>
+</html>

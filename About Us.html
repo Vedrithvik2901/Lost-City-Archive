@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Lost Cities</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: #0c0c14;
+            background-image: radial-gradient(circle, #1a1a2e, #0c0c14);
+            text-align: left;
+            padding: 0;
+            margin: 0;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        /* Navigation Styles (Same as previous page) */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 20, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            height: 70px;
+        }
+
+        .logo a {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin: 0 5px;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 10px 16px;
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-links a.active {
+            color: #d4af37;
+            font-weight: 600;
+            position: relative;
+        }
+
+        /* Header Styles */
+        header {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.3)), url('/api/placeholder/1200/400');
+            background-size: cover;
+            background-position: center;
+            padding: 170px 20px 80px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #e0e0e0;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        /* Content Sections */
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .frame {
+            flex: 1;
+            min-width: 300px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .frame::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid rgba(212, 175, 55, 0.1);
+            z-index: -1;
+        }
+
+        .frame h2 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .frame-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .frame-content img {
+            max-width: 200px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 3px solid #d4af37;
+        }
+        /* Footer */
+        footer {
+            background-color: rgba(10, 10, 20, 0.9);
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #d4af37;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            font-size: 0.9rem;
+        }
+        /* Designers Section Styles */
+        .designers-section {
+            background-color: rgba(20, 20, 40, 0.5);
+            padding: 40px 20px;
+        }
+
+        .designers-section h2 {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .content-container {
+                flex-direction: column;
+            }
+            
+            .frame {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#">LOST CITIES</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="Home Page.html">Home</a></li>
+                <li><a href="#">Map</a></li>
+                <li><a href="#">Timeline</a></li>
+                <li><a href="#">Articles</a></li>
+                <li><a href="Overview of Lost Cities.html">Profiles</a></li>
+                <li><a href="About Us.html" class="active">About</a></li>
+                <li><a href="FAQs page.html">FAQs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <h1>About Lost Cities</h1>
+    </header>
+
+    <div class="content-container">
+        <div class="frame">
+            <h2>Our Mission</h2>
+            <div class="frame-content">
+                <img src="/api/placeholder/200/200" alt="Mission Icon">
+                <p>Lost Cities is dedicated to uncovering and sharing the fascinating stories of ancient civilizations. We believe that every buried stone, every ancient artifact, tells a story waiting to be discovered and understood.</p>
+                <p>Our goal is to bridge the gap between historical research and public understanding, bringing the rich tapestry of human history to life through meticulous research and innovative storytelling.</p>
+            </div>
+        </div>
+
+        <div class="frame">
+            <h2>Our Team</h2>
+            <div class="frame-content">
+                <img src="/api/placeholder/200/200" alt="Team Icon">
+                <p>We are a diverse group of archaeologists, historians, digital preservationists, and storytellers united by a passion for uncovering lost narratives.</p>
+                <p>Our multidisciplinary team combines expertise from archaeology, anthropology, digital technology, and historical research to bring forgotten cities back into the light of understanding.</p>
+            </div>
+        </div>
+
+        <div class="frame">
+            <h2>Our Approach</h2>
+            <div class="frame-content">
+                <img src="/api/placeholder/200/200" alt="Approach Icon">
+                <p>We employ cutting-edge archaeological techniques and advanced digital technologies to research, document, and preserve cultural heritage.</p>
+                <p>Our approach combines rigorous academic research with innovative digital storytelling, making ancient history accessible and engaging for people around the world.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Designers Section -->
+    <section class="designers-section">
+        <h2>This Web Page is Designed By</h2>
+        <div class="content-container">
+            <div class="frame">
+                <h2>Dheeraj</h2>
+                <div class="frame-content">
+                    <p>Lead UX/UI Designer with over 8 years of experience in creating immersive digital experiences for cultural and educational platforms.</p>
+                    <p>Specializes in responsive design and creating intuitive user interfaces that tell compelling visual stories.</p>
+                </div>
+            </div>
+
+            <div class="frame">
+                <h2>Aashrith</h2>
+                <div class="frame-content">
+                    <p>Front-end Developer with expertise in modern web technologies and accessibility standards.</p>
+                    <p>Passionate about creating seamless, performant web experiences that work across all devices and browsers.</p>
+                </div>
+            </div>
+
+            <div class="frame">
+                <h2>Ved</h2>
+                <div class="frame-content">
+                    <p>Creative Director with a background in digital heritage and museum design.</p>
+                    <p>Brings a unique perspective to web design, focusing on storytelling and visual narrative techniques.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+        <!-- Footer -->
+        <footer>
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>The Lost City Archive</h3>
+                    <p>Dedicated to preserving the memory and knowledge of ancient lost cities and civilizations around the world.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="Home Page.html">Home</a></li>
+                        <li><a href="#">Explore</a></li>
+                        <li><a href="#">Timeline</a></li>
+                        <li><a href="About Us.html">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">Educational Materials</a></li>
+                        <li><a href="#">Bibliography</a></li>
+                        <li><a href="#">Image Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#"><img src="images\Instagram_logo_2022.svg.png" width="20px" heig ht="20px"> Instagram</a></li>
+                        <li><a href="#"><img src="images\xlogo.png" width="20px" heig ht="20px"> Twitter</a></li>
+                        <li><a href="#"><img src="images\ytlogo.png" width="20px" heig ht="20px"> YouTube</a></li>
+                        <li><a href="#"><img src="images\facebooklogo.png" width="20px" heig ht="20px"> Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 The Lost City Archive. All rights reserved.</p>
+            </div>
+        </footer>
+</body>
+</html>

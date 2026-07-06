@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Civilizations: Theories of Decline</title>
+    <style>
+        :root {
+            --primary-color: #8b5d33;
+            --secondary-color: #d4b483;
+            --text-color: #333;
+            --background-color: #f5f0e6;
+            --accent-color: #5c3a21;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+        }
+        
+        header {
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('/api/placeholder/1200/400');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            margin-top: 1rem;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav {
+            background-color: var(--accent-color);
+            padding: 1rem;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        .theories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .theory-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .theory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .theory-image {
+            height: 200px;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .theory-content {
+            padding: 1.5rem;
+        }
+        
+        .theory-title {
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        .case-studies {
+            background-color: rgba(212, 180, 131, 0.2);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .case-study {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px dashed var(--secondary-color);
+        }
+        
+        .case-study:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .case-study h3 {
+            color: var(--accent-color);
+        }
+        
+        .conclusion {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 3rem;
+        }
+        
+        footer {
+            background-color: var(--accent-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Lost Civilizations</h1>
+            <div class="subtitle">Unraveling the Mysteries of Their Decline</div>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Major Civilizations</a></li>
+            <li><a href="#">Decline Theories</a></li>
+            <li><a href="#">Archaeological Evidence</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <section class="intro">
+            <h2>The Fall of Great Civilizations</h2>
+            <p>Throughout human history, mighty civilizations have risen to extraordinary heights only to mysteriously collapse. These vanished societies left behind magnificent ruins, artifacts, and enduring questions about what led to their downfall. This page explores the various theories that archaeologists, historians, and scientists have proposed to explain these fascinating historical enigmas.</p>
+        </section>
+        
+        <section class="theories-grid">
+            <div class="theory-card">
+                <div class="theory-image">
+                    <img src="/api/placeholder/400/200" alt="Environmental Collapse">
+                </div>
+                <div class="theory-content">
+                    <h3 class="theory-title">Environmental Collapse</h3>
+                    <p>Many civilizations may have perished due to environmental factors beyond their control or as a result of their own exploitation of natural resources. These include:</p>
+                    <ul>
+                        <li>Climate change and prolonged droughts</li>
+                        <li>Deforestation and soil erosion</li>
+                        <li>Resource depletion</li>
+                        <li>Agricultural failures and famine</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="theory-card">
+                <div class="theory-image">
+                    <img src="/api/placeholder/400/200" alt="Natural Disasters">
+                </div>
+                <div class="theory-content">
+                    <h3 class="theory-title">Natural Disasters</h3>
+                    <p>Catastrophic natural events could have rapidly destroyed flourishing societies, leaving little time for adaptation:</p>
+                    <ul>
+                        <li>Volcanic eruptions and ash clouds</li>
+                        <li>Earthquakes and tsunamis</li>
+                        <li>Asteroid or comet impacts</li>
+                        <li>Extreme weather patterns</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="theory-card">
+                <div class="theory-image">
+                    <img src="/api/placeholder/400/200" alt="Foreign Invasion">
+                </div>
+                <div class="theory-content">
+                    <h3 class="theory-title">Foreign Invasion</h3>
+                    <p>External threats and military conquest have toppled many powerful societies throughout history:</p>
+                    <ul>
+                        <li>Barbarian invasions and nomadic raids</li>
+                        <li>Military conquest by expanding empires</li>
+                        <li>Destruction of critical infrastructure</li>
+                        <li>Cultural assimilation after conquest</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="theory-card">
+                <div class="theory-image">
+                    <img src="/api/placeholder/400/200" alt="Internal Conflict">
+                </div>
+                <div class="theory-content">
+                    <h3 class="theory-title">Internal Conflict</h3>
+                    <p>Many civilizations collapsed from within due to various societal pressures:</p>
+                    <ul>
+                        <li>Civil wars and political instability</li>
+                        <li>Class conflicts and social unrest</li>
+                        <li>Economic inequality and exploitation</li>
+                        <li>Succession crises and power struggles</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="theory-card">
+                <div class="theory-image">
+                    <img src="/api/placeholder/400/200" alt="Disease and Pandemic">
+                </div>
+                <div class="theory-content">
+                    <h3 class="theory-title">Disease and Pandemic</h3>
+                    <p>Devastating epidemics could decimate populations and destabilize entire social structures:</p>
+                    <ul>
+                        <li>Novel pathogens and plagues</li>
+                        <li>Population density increasing disease spread</li>
+                        <li>Trade routes facilitating transmission</li>
+                        <li>Collapse of healthcare systems</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="theory-card">
+                <div class="theory-image">
+                    <img src="/api/placeholder/400/200" alt="Economic Collapse">
+                </div>
+                <div class="theory-content">
+                    <h3 class="theory-title">Economic Collapse</h3>
+                    <p>Economic factors often played crucial roles in civilizational decline:</p>
+                    <ul>
+                        <li>Trade disruptions and economic isolation</li>
+                        <li>Currency debasement and hyperinflation</li>
+                        <li>Unsustainable imperial overextension</li>
+                        <li>Failed technological adaptation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="case-studies">
+            <h2>Case Studies: Theories in Application</h2>
+            
+            <div class="case-study">
+                <h3>The Maya Civilization (250-900 CE)</h3>
+                <p>The Classic Maya civilization of Central America experienced a dramatic collapse around the 9th century CE. Among the leading theories:</p>
+                <ul>
+                    <li><strong>Environmental Stress:</strong> Evidence suggests severe droughts coincided with the Maya collapse, likely exacerbated by deforestation and agricultural intensification.</li>
+                    <li><strong>Internal Conflict:</strong> Archaeological findings reveal increased warfare between city-states during the Terminal Classic period.</li>
+                    <li><strong>Multi-causal Collapse:</strong> Most scholars now support a complex interplay of drought, ecological degradation, population pressure, elite competition, and warfare leading to systemic collapse.</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h3>Easter Island / Rapa Nui</h3>
+                <p>The isolated society of Easter Island, famous for its monumental moai statues, underwent significant population decline before European contact:</p>
+                <ul>
+                    <li><strong>Resource Depletion:</strong> The traditional narrative suggests complete deforestation led to ecological collapse, though this has been recently contested.</li>
+                    <li><strong>External Factors:</strong> Some researchers argue that European contact, introduced diseases, and slave raiding played more significant roles than internal ecological mismanagement.</li>
+                    <li><strong>Rat Predation:</strong> The Polynesian rat may have contributed to deforestation by consuming palm nuts and preventing forest regeneration.</li>
+                </ul>
+            </div>
+            
+            <div class="case-study">
+                <h3>Indus Valley Civilization (3300-1300 BCE)</h3>
+                <p>The sophisticated urban civilization of the Indus Valley declined gradually after 1900 BCE:</p>
+                <ul>
+                    <li><strong>Climate Change:</strong> Evidence suggests shifting monsoon patterns may have affected river courses and agricultural productivity.</li>
+                    <li><strong>Aryan Migration/Invasion:</strong> While historically proposed, this theory has been increasingly questioned by archaeological evidence.</li>
+                    <li><strong>Disease:</strong> Some evidence indicates tuberculosis and leprosy were present in Indus populations, potentially contributing to urban decline.</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="conclusion">
+            <h2>The Multi-causal Nature of Civilizational Collapse</h2>
+            <p>Modern archaeology and historical analysis increasingly recognize that civilizational collapses rarely have single causes. Instead, complex societies typically face multiple concurrent challenges that strain their adaptive capacities. A civilization might withstand any single challenge—drought, invasion, internal conflict—but the combination of several simultaneous problems can overwhelm even the most resilient systems.</p>
+            <p>This perspective aligns with systems theory approaches that view civilizations as complex adaptive systems with interconnected components. When multiple stress factors coincide, they can create cascading failures across political, economic, and social domains.</p>
+            <p>Understanding these complex dynamics not only illuminates our past but potentially offers insights into the resilience and vulnerability of our own global civilization in the face of contemporary challenges.</p>
+        </section>
+    </main>
+    
+    <footer>
+        <p>Lost Civilizations Project &copy; 2025</p>
+        <p>Exploring the rise and fall of humanity's greatest achievements</p>
+    </footer>
+</body>
+</html>

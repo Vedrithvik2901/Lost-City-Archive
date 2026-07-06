@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Cities - Frequently Asked Questions</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: #0c0c14;
+            background-image: radial-gradient(circle, #1a1a2e, #0c0c14);
+            text-align: left;
+            padding: 0;
+            margin: 0;
+            position: relative;
+            color: #e0e0e0;
+        }
+        
+        header {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.3)), url('/api/placeholder/1200/400');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 20px 80px;
+            position: relative;
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #e0e0e0;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-top: 10px;
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+        
+        /* Navigation Bar Styles */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 20, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            height: 70px;
+        }
+        
+        .logo a {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: #d4af37;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .logo a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-links li {
+            margin: 0 5px;
+        }
+        
+        .nav-links a {
+            display: block;
+            padding: 10px 16px;
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover {
+            color: #d4af37;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .nav-links a.active {
+            color: #d4af37;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 16px;
+            width: calc(100% - 32px);
+            height: 2px;
+            background-color: #d4af37;
+        }
+        
+        /* FAQ Specific Styles */
+        .faq-container {
+            max-width: 900px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+        }
+        
+        .faq-search {
+            position: relative;
+            margin: -30px auto 40px;
+            max-width: 600px;
+        }
+        
+        .faq-search input {
+            width: 100%;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-search input:focus {
+            outline: none;
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .faq-categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .category-btn {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #e0e0e0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background-color: rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+        
+        .faq-item {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .faq-item:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-left-color: #d4af37;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            position: relative;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: #d4af37;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            padding: 0 20px;
+            line-height: 1.7;
+            color: rgba(224, 224, 224, 0.9);
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+            padding-bottom: 20px;
+        }
+        
+        .faq-answer p {
+            margin-top: 0;
+        }
+        
+        .faq-answer a {
+            color: #d4af37;
+            text-decoration: none;
+            border-bottom: 1px dotted #d4af37;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-answer a:hover {
+            color: #ffffff;
+            border-bottom-color: #ffffff;
+        }
+        
+        .category-tag {
+            display: inline-block;
+            background-color: rgba(212, 175, 55, 0.15);
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-right: 5px;
+            color: #d4af37;
+        }
+         /* Footer */
+         footer {
+            background-color: rgba(10, 10, 20, 0.9);
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: #d4af37;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            font-size: 0.9rem;
+        }
+        /* Update header padding to account for navbar */
+        header {
+            padding-top: 170px;
+            padding-bottom: 80px;
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 20px;
+            }
+            
+            .logo {
+                margin-bottom: 10px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px;
+            }
+            
+            /* Adjust header padding for mobile */
+            header {
+                padding-top: 140px;
+            }
+            
+            .faq-categories {
+                gap: 8px;
+            }
+            
+            .category-btn {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#">LOST CITIES</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="Home Page.html">Home</a></li>
+                <li><a href="#">Map</a></li>
+                <li><a href="#">Timeline</a></li>
+                <li><a href="#">Articles</a></li>
+                <li><a href="FAQs.html" class="active">FAQ</a></li>
+                <li><a href="About Us.html">About</a></li>
+                <li><a href="Overview of Lost Cities.html">Profiles</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <header>
+        <h1>Frequently Asked Questions</h1>
+        <p class="subtitle">Discover answers to the mysteries of lost civilizations</p>
+    </header>
+    
+    <div class="faq-search">
+        <input type="text" placeholder="Search questions..." id="faqSearch" onkeyup="filterFAQs()">
+    </div>
+    
+    <div class="faq-container">
+        <div class="faq-categories">
+            <button class="category-btn active" data-category="all">All Questions</button>
+            <button class="category-btn" data-category="general">General</button>
+            <button class="category-btn" data-category="archaeology">Archaeology</button>
+            <button class="category-btn" data-category="history">Historical Context</button>
+            <button class="category-btn" data-category="visiting">Visiting Sites</button>
+            <button class="category-btn" data-category="myths">Myths & Legends</button>
+        </div>
+        
+        <div class="faq-list">
+            <!-- General Questions -->
+            <div class="faq-item" data-category="general">
+                <div class="faq-question">What defines a "lost city"?</div>
+                <div class="faq-answer">
+                    <p>A "lost city" is typically defined as a settlement that was once inhabited but was later abandoned and forgotten, only to be rediscovered in modern times. These settlements can range from small villages to major urban centers and may have been lost due to various factors including:</p>
+                    <ul>
+                        <li>Natural disasters (volcanic eruptions, earthquakes, floods)</li>
+                        <li>Climate change and environmental shifts</li>
+                        <li>War and conquest</li>
+                        <li>Disease outbreaks</li>
+                        <li>Economic decline and abandonment</li>
+                    </ul>
+                    <p>The term generally implies that knowledge of the city's existence or location was forgotten for a significant period before being rediscovered through archaeological exploration.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="general">
+                <div class="faq-question">What are the most famous lost cities in the world?</div>
+                <div class="faq-answer">
+                    <p>Some of the most famous lost cities from around the world include:</p>
+                    <ul>
+                        <li><strong>Machu Picchu</strong> (Peru) - Inca city hidden high in the Andes mountains</li>
+                        <li><strong>Pompeii</strong> (Italy) - Roman city preserved by volcanic ash from Mount Vesuvius</li>
+                        <li><strong>Angkor</strong> (Cambodia) - Vast temple complex of the Khmer Empire</li>
+                        <li><strong>Petra</strong> (Jordan) - Rose-colored city carved directly into sandstone cliffs</li>
+                        <li><strong>Troy</strong> (Turkey) - Ancient city made famous by Homer's Iliad</li>
+                        <li><strong>Mohenjo-daro</strong> (Pakistan) - One of the largest cities of the Indus Valley Civilization</li>
+                        <li><strong>Tikal</strong> (Guatemala) - Major Maya civilization center</li>
+                        <li><strong>Carthage</strong> (Tunisia) - Powerful Mediterranean civilization destroyed by Rome</li>
+                    </ul>
+                    <p>Each of these cities offers unique insights into their respective civilizations and the historical periods in which they thrived.</p>
+                </div>
+            </div>
+            
+            <!-- Archaeological Questions -->
+            <div class="faq-item" data-category="archaeology">
+                <div class="faq-question">How are lost cities typically discovered?</div>
+                <div class="faq-answer">
+                    <p>Lost cities are discovered through various methods, often combining different approaches:</p>
+                    <ul>
+                        <li><strong>Historical texts and records</strong> - Ancient writings may contain references to forgotten settlements</li>
+                        <li><strong>Local legends and oral traditions</strong> - Indigenous knowledge often preserves information about ancient sites</li>
+                        <li><strong>Exploratory expeditions</strong> - Such as Hiram Bingham's discovery of Machu Picchu</li>
+                        <li><strong>Aerial photography</strong> - Reveals patterns and structures not visible from ground level</li>
+                        <li><strong>LiDAR technology</strong> - Uses lasers to penetrate vegetation and map hidden structures</li>
+                        <li><strong>Satellite imagery</strong> - Can reveal archaeological features over large areas</li>
+                        <li><strong>Accidental discoveries</strong> - During construction or agricultural activities</li>
+                        <li><strong>Underwater archaeology</strong> - For cities submerged by rising sea levels or geological events</li>
+                    </ul>
+                    <p>Modern archaeological discoveries increasingly rely on advanced technologies that allow researchers to map sites without excavation, preserving them for future study.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="archaeology">
+                <div class="faq-question">What techniques are used to date ancient cities?</div>
+                <div class="faq-answer">
+                    <p>Archaeologists use several scientific dating methods to determine the age of lost cities and their artifacts:</p>
+                    <ul>
+                        <li><strong>Radiocarbon dating</strong> - Measures decay of carbon-14 in organic materials (effective up to ~50,000 years)</li>
+                        <li><strong>Dendrochronology</strong> - Analysis of tree ring patterns in wooden artifacts or structures</li>
+                        <li><strong>Thermoluminescence</strong> - Determines when ceramics were last fired</li>
+                        <li><strong>Potassium-argon dating</strong> - Used for volcanic materials spanning millions of years</li>
+                        <li><strong>Stratigraphy</strong> - Studies layers of archaeological deposits</li>
+                        <li><strong>Seriation</strong> - Ordering artifacts based on style changes over time</li>
+                        <li><strong>Historical records</strong> - Written accounts that reference the city or important events</li>
+                        <li><strong>Archaeomagnetism</strong> - Measures changes in Earth's magnetic field preserved in fired materials</li>
+                    </ul>
+                    <p>Often, multiple dating methods are used together to establish a more accurate chronology of a site's occupation and abandonment.</p>
+                </div>
+            </div>
+            
+            <!-- Historical Context Questions -->
+            <div class="faq-item" data-category="history">
+                <div class="faq-question">Why were cities abandoned throughout history?</div>
+                <div class="faq-answer">
+                    <p>Cities throughout history have been abandoned for numerous reasons:</p>
+                    <ul>
+                        <li><strong>Environmental changes</strong> - Droughts, climate shifts, or resource depletion</li>
+                        <li><strong>Natural disasters</strong> - Earthquakes, volcanic eruptions, tsunamis</li>
+                        <li><strong>Water issues</strong> - Flooding, changes in river courses, or depleted water sources</li>
+                        <li><strong>Disease outbreaks</strong> - Pandemics that decimated populations</li>
+                        <li><strong>Military conquest</strong> - Destruction or forced evacuation by invaders</li>
+                        <li><strong>Economic factors</strong> - Trade route shifts or resource exhaustion</li>
+                        <li><strong>Political collapse</strong> - Fall of empires or ruling dynasties</li>
+                        <li><strong>Technological changes</strong> - Making certain locations less advantageous</li>
+                    </ul>
+                    <p>Often, a combination of these factors led to gradual abandonment rather than a single catastrophic event. Understanding why cities were abandoned provides valuable insights into historical societal challenges and responses to adversity.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="history">
+                <div class="faq-question">How does the study of lost cities contribute to our understanding of history?</div>
+                <div class="faq-answer">
+                    <p>The study of lost cities offers invaluable insights into human history and development:</p>
+                    <ul>
+                        <li><strong>Material culture preservation</strong> - Often better preserved than continuously inhabited sites</li>
+                        <li><strong>Time capsule effect</strong> - Captures a specific moment in history (especially in sudden abandonments)</li>
+                        <li><strong>Urban planning insights</strong> - Reveals how ancient societies organized their living spaces</li>
+                        <li><strong>Technological capabilities</strong> - Demonstrates engineering and architectural achievements</li>
+                        <li><strong>Trade networks</strong> - Shows connections between distant regions through artifact analysis</li>
+                        <li><strong>Social organization</strong> - Layout of buildings can reveal social hierarchies and organization</li>
+                        <li><strong>Environmental adaptation</strong> - Shows how civilizations responded to their natural surroundings</li>
+                        <li><strong>Historical resilience</strong> - Illustrates how societies dealt with challenges and change</li>
+                    </ul>
+                    <p>Lost cities often provide evidence that challenges or refines existing historical narratives, filling gaps in written records and expanding our understanding of the past.</p>
+                </div>
+            </div>
+            
+            <!-- Visiting Sites Questions -->
+            <div class="faq-item" data-category="visiting">
+                <div class="faq-question">What are the ethical considerations when visiting ancient sites?</div>
+                <div class="faq-answer">
+                    <p>When visiting ancient and archaeological sites, several ethical considerations should guide your experience:</p>
+                    <ul>
+                        <li><strong>Respect physical boundaries</strong> - Stay on designated paths and never climb on structures</li>
+                        <li><strong>Leave no trace</strong> - Take nothing but photos, leave nothing but footprints</li>
+                        <li><strong>Support conservation</strong> - Choose tour operators who prioritize site preservation</li>
+                        <li><strong>Respect local communities</strong> - Many sites hold cultural significance for indigenous peoples</li>
+                        <li><strong>Follow photography rules</strong> - Some areas prohibit photography or require special permits</li>
+                        <li><strong>Research before visiting</strong> - Understanding a site's significance enhances appreciation</li>
+                        <li><strong>Report damage or looting</strong> - Alert site authorities if you witness concerning activities</li>
+                        <li><strong>Consider overcrowding issues</strong> - Visit during off-peak hours when possible</li>
+                    </ul>
+                    <p>Responsible tourism helps ensure these irreplaceable historical treasures remain intact for future generations to study and enjoy.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="visiting">
+                <div class="faq-question">Which lost cities are accessible to tourists today?</div>
+                <div class="faq-answer">
+                    <p>Many famous lost cities have been developed for tourism and are accessible to visitors:</p>
+                    <ul>
+                        <li><strong>Machu Picchu</strong> (Peru) - Accessible by train and bus or multi-day hiking trails</li>
+                        <li><strong>Pompeii</strong> (Italy) - Well-developed tourist site with excellent facilities</li>
+                        <li><strong>Petra</strong> (Jordan) - Vast archaeological park with guided tours available</li>
+                        <li><strong>Angkor Wat</strong> (Cambodia) - Extensive temple complex with various access options</li>
+                        <li><strong>Chichen Itza</strong> (Mexico) - Major Maya site with daily tours from nearby cities</li>
+                        <li><strong>Mesa Verde</strong> (USA) - Well-preserved cliff dwellings in Colorado</li>
+                        <li><strong>Ephesus</strong> (Turkey) - Extensive Roman ruins with excellent preservation</li>
+                        <li><strong>Hampi</strong> (India) - Vast ruins of Vijayanagara Empire with growing tourism infrastructure</li>
+                    </ul>
+                    <p>For the best experience, consider visiting with knowledgeable guides who can provide historical context. Many sites offer official guides on-site or you can arrange tours in advance. The accessibility of these sites varies greatly in terms of physical challenges, so research thoroughly if you have mobility concerns.</p>
+                </div>
+            </div>
+            
+            <!-- Myths and Legends Questions -->
+            <div class="faq-item" data-category="myths">
+                <div class="faq-question">Is Atlantis a real lost city?</div>
+                <div class="faq-answer">
+                    <p>Atlantis remains one of history's most enduring mysteries:</p>
+                    <ul>
+                        <li><strong>Origin of the story</strong> - First mentioned by Plato in his dialogues "Timaeus" and "Critias" around 360 BCE</li>
+                        <li><strong>Plato's account</strong> - Described as a powerful advanced civilization located beyond the "Pillars of Hercules" (Strait of Gibraltar)</li>
+                        <li><strong>Scholarly consensus</strong> - Most historians and archaeologists consider Atlantis to be a fictional creation used by Plato as a narrative device for philosophical discussions</li>
+                        <li><strong>Possible inspirations</strong> - Real events like the eruption of Thera (Santorini) around 1600 BCE may have influenced Plato's story</li>
+                        <li><strong>Modern theories</strong> - Various locations have been proposed including Santorini, Spain's Doñana National Park, and the eye of the Sahara (Richat Structure) in Mauritania</li>
+                    </ul>
+                    <p>Despite numerous expeditions and theories, no archaeological evidence has conclusively proven Atlantis existed as described by Plato. However, the story has inspired countless explorations, literature, and continues to captivate the imagination of people worldwide.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item" data-category="myths">
+                <div class="faq-question">What other legendary lost cities might have existed?</div>
+                <div class="faq-answer">
+                    <p>Beyond Atlantis, several legendary lost cities continue to intrigue researchers:</p>
+                    <ul>
+                        <li><strong>El Dorado</strong> - The legendary city of gold sought by Spanish conquistadors in South America</li>
+                        <li><strong>Shambhala</strong> - A mythical kingdom mentioned in ancient Tibetan Buddhist traditions</li>
+                        <li><strong>Aztlán</strong> - The ancestral homeland of the Aztec people in Mexican mythology</li>
+                        <li><strong>Iram of the Pillars</strong> - A lost Arabian city mentioned in the Quran</li>
+                        <li><strong>Kitezh</strong> - A legendary underwater city in Russian folklore</li>
+                        <li><strong>Lyonesse</strong> - A submerged land in Arthurian legend, supposedly between Land's End and the Isles of Scilly</li>
+                        <li><strong>Kumari Kandam</strong> - A lost continent mentioned in Tamil literature</li>
+                    </ul>
+                    <p>While these cities largely exist in myth and legend, they sometimes contain kernels of historical truth. For example, some conquistador accounts of El Dorado may have been inspired by the Muisca people's ceremonial practices involving gold at Lake Guatavita in Colombia. Archaeological research occasionally reveals historical foundations for legendary places, blurring the line between myth and history.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Toggle FAQ answers
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Filter FAQs by category
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const category = button.getAttribute('data-category');
+                
+                // Show/hide FAQs based on category
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Search function
+        function filterFAQs() {
+            const searchText = document.getElementById('faqSearch').value.toLowerCase();
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchText) || answer.includes(searchText)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // Auto-expand first FAQ on page load for visual hint
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.faq-item').classList.add('active');
+        });
+    </script>
+        <!-- Footer -->
+        <footer>
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>The Lost City Archive</h3>
+                    <p>Dedicated to preserving the memory and knowledge of ancient lost cities and civilizations around the world.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="Home Page.html">Home</a></li>
+                        <li><a href="#">Explore</a></li>
+                        <li><a href="#">Timeline</a></li>
+                        <li><a href="About Us.html">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">Educational Materials</a></li>
+                        <li><a href="#">Bibliography</a></li>
+                        <li><a href="#">Image Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#"><img src="images\Instagram_logo_2022.svg.png" width="20px" heig ht="20px"> Instagram</a></li>
+                        <li><a href="#"><img src="images\xlogo.png" width="20px" height="20px"> Twitter</a></li>
+                        <li><a href="#"><img src="images\ytlogo.png" width="20px" heig ht="20px"> YouTube</a></li>
+                        <li><a href="#"><img src="images\facebooklogo.png" width="20px" heig ht="20px"> Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 The Lost City Archive. All rights reserved.</p>
+            </div>
+        </footer>
+</body>
+</html>

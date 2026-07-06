@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Collaboration Form - Lost Civilizations Project</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f1e8;
+            background-image: url("/api/placeholder/1200/800");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.92);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        h1 {
+            color: #8B4513;
+            margin-bottom: 10px;
+            font-size: 32px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #5D4037;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #8B4513;
+            box-shadow: 0 0 5px rgba(139, 69, 19, 0.3);
+        }
+        
+        .error {
+            color: #D32F2F;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        button {
+            background-color: #8B4513;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #6D4C41;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .input-group > div {
+            flex: 1;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .password-strength {
+            height: 5px;
+            background-color: #eee;
+            margin-top: 8px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s, background-color 0.3s;
+        }
+        
+        .custom-file-input {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .custom-file-input input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .custom-file-input label {
+            display: inline-block;
+            padding: 12px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            color: #666;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .custom-file-input:hover label {
+            background: #e6e6e6;
+        }
+        
+        .file-name {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        @media (max-width: 600px) {
+            .input-group {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            .back-button-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+}
+
+.back-button {
+  background-color: #4CAF50; /* Green background */
+  color: white; /* White text */
+  border: none; /* No border */
+  padding: 10px 20px; /* Padding for size */
+  font-size: 16px; /* Font size */
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Pointer cursor on hover */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+.back-button:hover {
+  background-color: #45a049; /* Darker green on hover */
+}
+
+        }
+    </style>
+</head>
+<body>
+    <div class="back-button-container">
+        <button class="back-button" onclick="window.location.href='p4.html';">← Back</button>
+      </div>
+      
+    <div class="container">
+        <h1>Research Collaboration Form</h1>
+        <p class="subtitle">Lost Civilizations Research Initiative</p>
+        
+        <form id="collaborationForm" novalidate>
+            <!-- Personal Information Section -->
+            <div class="form-group">
+                <label for="fullName">Full Name*</label>
+                <input type="text" id="fullName" required pattern="^[A-Za-z\s\-'\.]{3,50}$">
+                <p class="error" id="fullNameError">Please enter a valid name (3-50 characters, letters, spaces, hyphens and apostrophes only)</p>
+            </div>
+            
+            <div class="input-group">
+                <div class="form-group">
+                    <label for="email">Email Address*</label>
+                    <input type="email" id="email" required>
+                    <p class="error" id="emailError">Please enter a valid email address</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" pattern="^\+?[0-9\s\-\(\)]{10,20}$">
+                    <p class="error" id="phoneError">Please enter a valid phone number (10-20 digits, may include spaces, hyphens, parentheses)</p>
+                </div>
+            </div>
+            
+            <!-- Academic Information Section -->
+            <div class="form-group">
+                <label for="institution">Academic Institution/Organization*</label>
+                <input type="text" id="institution" required minlength="3" maxlength="100">
+                <p class="error" id="institutionError">Please enter your institution or organization (3-100 characters)</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="position">Current Position*</label>
+                <select id="position" required>
+                    <option value="">-- Select your position --</option>
+                    <option value="professor">Professor</option>
+                    <option value="associate_professor">Associate Professor</option>
+                    <option value="assistant_professor">Assistant Professor</option>
+                    <option value="postdoc">Postdoctoral Researcher</option>
+                    <option value="researcher">Researcher</option>
+                    <option value="phd_candidate">PhD Candidate</option>
+                    <option value="graduate_student">Graduate Student</option>
+                    <option value="independent">Independent Scholar</option>
+                    <option value="other">Other</option>
+                </select>
+                <p class="error" id="positionError">Please select your current position</p>
+            </div>
+            
+            <div class="form-group" id="otherPositionGroup" style="display: none;">
+                <label for="otherPosition">Please specify your position*</label>
+                <input type="text" id="otherPosition">
+                <p class="error" id="otherPositionError">Please specify your position</p>
+            </div>
+            
+            <!-- Research Information Section -->
+            <div class="form-group">
+                <label for="researchInterests">Research Interests/Specializations*</label>
+                <textarea id="researchInterests" rows="3" required minlength="20" maxlength="500"></textarea>
+                <p class="error" id="researchInterestsError">Please describe your research interests (20-500 characters)</p>
+            </div>
+            
+            <div class="form-group">
+                <label>Relevant Research Areas* (Select at least one)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="archaeology" name="researchAreas" value="archaeology">
+                        <label for="archaeology">Archaeology</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="anthropology" name="researchAreas" value="anthropology">
+                        <label for="anthropology">Anthropology</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="history" name="researchAreas" value="history">
+                        <label for="history">Ancient History</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="linguistics" name="researchAreas" value="linguistics">
+                        <label for="linguistics">Historical Linguistics</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="geology" name="researchAreas" value="geology">
+                        <label for="geology">Geology/Geography</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="genetics" name="researchAreas" value="genetics">
+                        <label for="genetics">Archaeogenetics</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="remote" name="researchAreas" value="remote">
+                        <label for="remote">Remote Sensing</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="other_area" name="researchAreas" value="other">
+                        <label for="other_area">Other</label>
+                    </div>
+                </div>
+                <p class="error" id="researchAreasError">Please select at least one research area</p>
+            </div>
+            
+            <div class="form-group" id="otherResearchAreaGroup" style="display: none;">
+                <label for="otherResearchArea">Please specify research area*</label>
+                <input type="text" id="otherResearchArea">
+                <p class="error" id="otherResearchAreaError">Please specify your research area</p>
+            </div>
+            
+            <!-- Geographic/Civilizational Focus -->
+            <div class="form-group">
+                <label for="geographicFocus">Geographic/Civilizational Focus of Interest*</label>
+                <select id="geographicFocus" required multiple size="5">
+                    <option value="mesopotamia">Mesopotamia</option>
+                    <option value="egypt">Ancient Egypt</option>
+                    <option value="indus">Indus Valley</option>
+                    <option value="maya">Maya</option>
+                    <option value="inca">Inca</option>
+                    <option value="olmec">Olmec</option>
+                    <option value="anasazi">Anasazi/Ancestral Puebloan</option>
+                    <option value="mohenjo">Mohenjo-daro</option>
+                    <option value="gobekli">Göbekli Tepe</option>
+                    <option value="atlantis">Atlantis Theories</option>
+                    <option value="mu">Mu/Lemuria Theories</option>
+                    <option value="easter">Easter Island</option>
+                    <option value="other">Other</option>
+                </select>
+                <p class="error" id="geographicFocusError">Please select at least one area of focus (hold Ctrl/Cmd to select multiple)</p>
+            </div>
+            
+            <div class="form-group" id="otherGeographicFocusGroup" style="display: none;">
+                <label for="otherGeographicFocus">Please specify geographic focus*</label>
+                <input type="text" id="otherGeographicFocus">
+                <p class="error" id="otherGeographicFocusError">Please specify your geographic focus of interest</p>
+            </div>
+            
+            <!-- Collaboration Details -->
+            <div class="form-group">
+                <label for="collaborationIdea">Proposed Collaboration Idea/Project*</label>
+                <textarea id="collaborationIdea" rows="5" required minlength="50" maxlength="1000"></textarea>
+                <p class="error" id="collaborationIdeaError">Please describe your collaboration idea (50-1000 characters)</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="startDate">Earliest Available Start Date*</label>
+                <input type="date" id="startDate" required min="">
+                <p class="error" id="startDateError">Please select a valid date (must be a future date)</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="duration">Expected Duration of Collaboration*</label>
+                <select id="duration" required>
+                    <option value="">-- Select expected duration --</option>
+                    <option value="short">Short-term (1-3 months)</option>
+                    <option value="medium">Medium-term (3-6 months)</option>
+                    <option value="long">Long-term (6-12 months)</option>
+                    <option value="extended">Extended (1+ years)</option>
+                    <option value="ongoing">Ongoing/Open-ended</option>
+                </select>
+                <p class="error" id="durationError">Please select an expected duration</p>
+            </div>
+            
+            <!-- Credentials Section -->
+            <div class="form-group">
+                <label for="profileURL">Academic Profile URL (if available)</label>
+                <input type="url" id="profileURL">
+                <p class="error" id="profileURLError">Please enter a valid URL (e.g., https://example.com)</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="publications">Relevant Publications or Research Experience*</label>
+                <textarea id="publications" rows="4" required minlength="30" maxlength="1000"></textarea>
+                <p class="error" id="publicationsError">Please list your relevant publications or experience (30-1000 characters)</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="cvUpload">Upload CV (PDF only, max 5MB)</label>
+                <div class="custom-file-input">
+                    <input type="file" id="cvUpload" accept=".pdf">
+                    <label for="cvUpload">Choose file</label>
+                </div>
+                <p class="file-name" id="fileName">No file selected</p>
+                <p class="error" id="cvUploadError">Please upload a valid PDF file (max 5MB)</p>
+            </div>
+            
+            <!-- Account Creation -->
+            <div class="form-group">
+                <label for="username">Create Username* (for our research portal)</label>
+                <input type="text" id="username" required pattern="^[a-zA-Z0-9_]{5,20}$">
+                <p class="error" id="usernameError">Username must be 5-20 characters (letters, numbers, underscores only)</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Create Password*</label>
+                <input type="password" id="password" required>
+                <div class="password-strength">
+                    <div class="password-strength-bar" id="passwordStrengthBar"></div>
+                </div>
+                <p class="error" id="passwordError">Password must be at least 8 characters with uppercase, lowercase, number, and special character</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password*</label>
+                <input type="password" id="confirmPassword" required>
+                <p class="error" id="confirmPasswordError">Passwords do not match</p>
+            </div>
+            
+            <!-- Captcha Section -->
+            <div class="form-group">
+                <label for="captcha">Security Question: What ancient civilization built the pyramids at Giza?*</label>
+                <input type="text" id="captcha" required>
+                <p class="error" id="captchaError">Please answer the security question correctly</p>
+            </div>
+            
+            <!-- Terms and Consent -->
+            <div class="form-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="termsConsent" required>
+                    <label for="termsConsent">I agree to the research collaboration terms and data privacy policy*</label>
+                </div>
+                <p class="error" id="termsConsentError">You must agree to the terms to submit</p>
+            </div>
+            
+            <button type="submit" id="submitBtn">Submit Application</button>
+        </form>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('startDate').min = today;
+            
+            // Show/hide additional fields based on selections
+            document.getElementById('position').addEventListener('change', function() {
+                const otherPositionGroup = document.getElementById('otherPositionGroup');
+                otherPositionGroup.style.display = this.value === 'other' ? 'block' : 'none';
+                
+                if (this.value === 'other') {
+                    document.getElementById('otherPosition').setAttribute('required', '');
+                } else {
+                    document.getElementById('otherPosition').removeAttribute('required');
+                }
+            });
+            
+            document.getElementById('other_area').addEventListener('change', function() {
+                const otherResearchAreaGroup = document.getElementById('otherResearchAreaGroup');
+                otherResearchAreaGroup.style.display = this.checked ? 'block' : 'none';
+                
+                if (this.checked) {
+                    document.getElementById('otherResearchArea').setAttribute('required', '');
+                } else {
+                    document.getElementById('otherResearchArea').removeAttribute('required');
+                }
+            });
+            
+            // Watch for "Other" selection in geographic focus
+            document.getElementById('geographicFocus').addEventListener('change', function() {
+                const otherGeographicFocusGroup = document.getElementById('otherGeographicFocusGroup');
+                const options = Array.from(this.selectedOptions);
+                const hasOther = options.some(option => option.value === 'other');
+                
+                otherGeographicFocusGroup.style.display = hasOther ? 'block' : 'none';
+                
+                if (hasOther) {
+                    document.getElementById('otherGeographicFocus').setAttribute('required', '');
+                } else {
+                    document.getElementById('otherGeographicFocus').removeAttribute('required');
+                }
+            });
+            
+            // Password strength indicator
+            document.getElementById('password').addEventListener('input', function() {
+                const password = this.value;
+                const strengthBar = document.getElementById('passwordStrengthBar');
+                
+                // Calculate password strength
+                let strength = 0;
+                if (password.length >= 8) strength += 25;
+                if (/[A-Z]/.test(password)) strength += 25;
+                if (/[a-z]/.test(password)) strength += 25;
+                if (/[0-9]/.test(password)) strength += 15;
+                if (/[^A-Za-z0-9]/.test(password)) strength += 10;
+                
+                // Update strength bar
+                strengthBar.style.width = strength + '%';
+                
+                // Set color based on strength
+                if (strength < 40) {
+                    strengthBar.style.backgroundColor = '#FF5252';
+                } else if (strength < 70) {
+                    strengthBar.style.backgroundColor = '#FFD740';
+                } else {
+                    strengthBar.style.backgroundColor = '#4CAF50';
+                }
+            });
+            
+            // File input handling
+            document.getElementById('cvUpload').addEventListener('change', function() {
+                const fileName = document.getElementById('fileName');
+                const fileError = document.getElementById('cvUploadError');
+                
+                if (this.files.length > 0) {
+                    const file = this.files[0];
+                    fileName.textContent = file.name;
+                    
+                    // Validate file type and size
+                    const validTypes = ['application/pdf'];
+                    const maxSize = 5 * 1024 * 1024; // 5MB
+                    
+                    if (!validTypes.includes(file.type)) {
+                        fileError.textContent = 'File must be a PDF';
+                        fileError.style.display = 'block';
+                    } else if (file.size > maxSize) {
+                        fileError.textContent = 'File size exceeds 5MB limit';
+                        fileError.style.display = 'block';
+                    } else {
+                        fileError.style.display = 'none';
+                    }
+                } else {
+                    fileName.textContent = 'No file selected';
+                }
+            });
+            
+            // Form submission and validation
+            const form = document.getElementById('collaborationForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Reset all error messages
+                const errorElements = document.querySelectorAll('.error');
+                errorElements.forEach(el => el.style.display = 'none');
+                
+                let hasErrors = false;
+                
+                // Validate full name
+                const fullName = document.getElementById('fullName');
+                if (!fullName.value.trim() || !fullName.checkValidity()) {
+                    document.getElementById('fullNameError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate email
+                const email = document.getElementById('email');
+                if (!email.value.trim() || !email.checkValidity()) {
+                    document.getElementById('emailError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate phone if entered
+                const phone = document.getElementById('phone');
+                if (phone.value.trim() && !phone.checkValidity()) {
+                    document.getElementById('phoneError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate institution
+                const institution = document.getElementById('institution');
+                if (!institution.value.trim() || institution.value.length < 3) {
+                    document.getElementById('institutionError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate position
+                const position = document.getElementById('position');
+                if (!position.value) {
+                    document.getElementById('positionError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate other position if applicable
+                if (position.value === 'other') {
+                    const otherPosition = document.getElementById('otherPosition');
+                    if (!otherPosition.value.trim()) {
+                        document.getElementById('otherPositionError').style.display = 'block';
+                        hasErrors = true;
+                    }
+                }
+                
+                // Validate research interests
+                const researchInterests = document.getElementById('researchInterests');
+                if (!researchInterests.value.trim() || researchInterests.value.length < 20) {
+                    document.getElementById('researchInterestsError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate research areas (at least one checkbox)
+                const researchAreas = document.querySelectorAll('input[name="researchAreas"]:checked');
+                if (researchAreas.length === 0) {
+                    document.getElementById('researchAreasError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate other research area if applicable
+                if (document.getElementById('other_area').checked) {
+                    const otherResearchArea = document.getElementById('otherResearchArea');
+                    if (!otherResearchArea.value.trim()) {
+                        document.getElementById('otherResearchAreaError').style.display = 'block';
+                        hasErrors = true;
+                    }
+                }
+                
+                // Validate geographic focus
+                const geographicFocus = document.getElementById('geographicFocus');
+                if (geographicFocus.selectedOptions.length === 0) {
+                    document.getElementById('geographicFocusError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate other geographic focus if applicable
+                const options = Array.from(geographicFocus.selectedOptions);
+                const hasOther = options.some(option => option.value === 'other');
+                
+                if (hasOther) {
+                    const otherGeographicFocus = document.getElementById('otherGeographicFocus');
+                    if (!otherGeographicFocus.value.trim()) {
+                        document.getElementById('otherGeographicFocusError').style.display = 'block';
+                        hasErrors = true;
+                    }
+                }
+                
+                // Validate collaboration idea
+                const collaborationIdea = document.getElementById('collaborationIdea');
+                if (!collaborationIdea.value.trim() || collaborationIdea.value.length < 50) {
+                    document.getElementById('collaborationIdeaError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate start date
+                const startDate = document.getElementById('startDate');
+                if (!startDate.value || new Date(startDate.value) < new Date(today)) {
+                    document.getElementById('startDateError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate duration
+                const duration = document.getElementById('duration');
+                if (!duration.value) {
+                    document.getElementById('durationError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate URL if entered
+                const profileURL = document.getElementById('profileURL');
+                if (profileURL.value.trim() && !profileURL.checkValidity()) {
+                    document.getElementById('profileURLError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate publications
+                const publications = document.getElementById('publications');
+                if (!publications.value.trim() || publications.value.length < 30) {
+                    document.getElementById('publicationsError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate username
+                const username = document.getElementById('username');
+                if (!username.value.trim() || !username.checkValidity()) {
+                    document.getElementById('usernameError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate password
+                const password = document.getElementById('password');
+                const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+                if (!password.value || !passwordRegex.test(password.value)) {
+                    document.getElementById('passwordError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate password confirmation
+                const confirmPassword = document.getElementById('confirmPassword');
+                if (password.value !== confirmPassword.value) {
+                    document.getElementById('confirmPasswordError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate captcha (case-insensitive)
+                const captcha = document.getElementById('captcha');
+                const correctAnswer = ['egypt', 'egyptians', 'ancient egypt', 'ancient egyptians'];
+                if (!correctAnswer.includes(captcha.value.trim().toLowerCase())) {
+                    document.getElementById('captchaError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Validate terms consent
+                const termsConsent = document.getElementById('termsConsent');
+                if (!termsConsent.checked) {
+                    document.getElementById('termsConsentError').style.display = 'block';
+                    hasErrors = true;
+                }
+                
+                // Submit form if no errors
+                if (!hasErrors) {
+                    alert('Form submitted successfully! We will review your application and contact you soon.');
+                    form.reset();
+                    document.getElementById('passwordStrengthBar').style.width = '0%';
+                    document.getElementById('fileName').textContent = 'No file selected';
+                    
+                    // Reset display of conditional fields
+                    document.getElementById('otherPositionGroup').style.display = 'none';
+                    document.getElementById('otherResearchAreaGroup').style.display = 'none';
+                    document.getElementById('otherGeographicFocusGroup').style.display = 'none';
+                } else {
+                    // Scroll to first error
+                    const firstError = document.querySelector('.error[style="display: block;"]');
+                    if (firstError) {
+                        firstError.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

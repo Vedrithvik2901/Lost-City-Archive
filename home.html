@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Civilizations | Journey Through Time</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #0a0a0f;
+            color: #e0e0e0;
+            font-family: 'Raleway', sans-serif;
+            overflow-x: hidden;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23111122' stroke-width='1'%3E%3Cpath d='M769 229L1037 260.9M927 880L731 737 520 660 309 538 40 599 295 764 126.5 879.5 40 599-197 493 102 382-31 229 126.5 79.5-69-63'/%3E%3Cpath d='M-31 229L237 261 390 382 603 493 308.5 537.5 101.5 381.5M370 905L295 764'/%3E%3Cpath d='M520 660L578 842 731 737 840 599 603 493 520 660 295 764 309 538 390 382 539 269 769 229 577.5 41.5 370 105 295 -36 126.5 79.5 237 261 102 382 40 599 -69 737 127 880'/%3E%3Cpath d='M520-140L578.5 42.5 731-63M603 493L539 269 237 261 370 105M902 382L539 269M390 382L102 382'/%3E%3Cpath d='M-222 42L126.5 79.5 370 105 539 269 577.5 41.5 927 80 769 229 902 382 603 493 731 737M295-36L577.5 41.5M578 842L295 764M40-201L127 80M102 382L-261 269'/%3E%3C/g%3E%3Cg fill='%231a1a2a'%3E%3Ccircle cx='769' cy='229' r='5'/%3E%3Ccircle cx='539' cy='269' r='5'/%3E%3Ccircle cx='603' cy='493' r='5'/%3E%3Ccircle cx='731' cy='737' r='5'/%3E%3Ccircle cx='520' cy='660' r='5'/%3E%3Ccircle cx='309' cy='538' r='5'/%3E%3Ccircle cx='295' cy='764' r='5'/%3E%3Ccircle cx='40' cy='599' r='5'/%3E%3Ccircle cx='102' cy='382' r='5'/%3E%3Ccircle cx='127' cy='80' r='5'/%3E%3Ccircle cx='370' cy='105' r='5'/%3E%3Ccircle cx='578' cy='42' r='5'/%3E%3Ccircle cx='237' cy='261' r='5'/%3E%3Ccircle cx='390' cy='382' r='5'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle 5s infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        
+        .header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(20, 20, 30, 0.5) 0%, rgba(10, 10, 15, 0.9) 100%);
+            z-index: 1;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #d4af37;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 30px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin-bottom: 40px;
+        }
+        
+        .explore-btn {
+            background: transparent;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+            padding: 12px 40px;
+            font-size: 1rem;
+            font-family: 'Raleway', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .explore-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+        
+        nav {
+            background-color: rgba(10, 10, 15, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 20px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: #d4af37;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .sections {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background: rgba(30, 30, 45, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 30px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 300px;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        
+        .card-title {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .card-content {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .card-link {
+            color: #d4af37;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            align-self: flex-start;
+            position: relative;
+        }
+        
+        .card-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #d4af37;
+            transition: width 0.3s ease;
+        }
+        
+        .card-link:hover::after {
+            width: 100%;
+        }
+        
+        .about-section {
+            background: linear-gradient(rgba(10, 10, 15, 0.9), rgba(10, 10, 15, 0.7)), url('/api/placeholder/1200/600') center/cover no-repeat;
+            padding: 100px 0;
+            margin-top: 100px;
+        }
+        
+        .about-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .about-content {
+            line-height: 1.8;
+        }
+        
+        .footer {
+            background-color: rgba(20, 20, 30, 0.95);
+            padding: 50px 0 20px;
+            margin-top: 100px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-section h3 {
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #d4af37;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            font-size: 0.8rem;
+            color: #999;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background-color: rgba(10, 10, 15, 0.95);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                padding: 20px 0;
+                gap: 15px;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.querySelector('body');
+            const numStars = 150;
+            
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Random position
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // Random size
+                const size = `${Math.random() * 3}px`;
+                star.style.width = size;
+                star.style.height = size;
+                
+                // Random animation delay
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                
+                body.appendChild(star);
+            }
+        });
+    </script>
+    
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-overlay"></div>
+        <div class="header-content">
+            <h1>Lost Civilizations</h1>
+            <p class="tagline">Journey through the mysteries of humanity's forgotten chapters, exploring the rise and fall of ancient worlds that once dominated our planet.</p>
+            <a href="#explore" class="explore-btn">Begin Your Journey</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Lost Worlds</a>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <div class="nav-links">
+                <a href="#timelines">Timelines</a>
+                <a href="#mythology">Mythology</a>
+                <a href="#cultural-insights">Cultural Insights</a>
+                <a href="#historical-figures">Historical Figures</a>
+                <a href="#cultural-practices">Cultural Practices</a>
+                <a href="#decline">Decline & Theories</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content Sections -->
+    <section class="sections" id="explore">
+        <div class="section-title">
+            <h2>Explore Ancient Worlds</h2>
+        </div>
+        
+        <div class="cards-container">
+            <div class="card" id="timelines">
+                <h3 class="card-title">Timelines & Historical Context</h3>
+                <p class="card-content">Trace the arc of mighty civilizations through interactive timelines highlighting pivotal moments in their extraordinary rise and mysterious fall.</p>
+                <a href="timelines.html" class="card-link">Explore Timelines</a>
+            </div>
+            
+            <div class="card" id="mythology">
+                <h3 class="card-title">Mythology Stories</h3>
+                <p class="card-content">Immerse yourself in the rich tapestry of myths, legends, and divine narratives that shaped the worldview of ancient peoples.</p>
+                <a href="mythology.html" class="card-link">Discover Myths</a>
+            </div>
+            
+            <div class="card" id="cultural-insights">
+                <h3 class="card-title">Cultural Insights</h3>
+                <p class="card-content">Uncover the intricate social structures, artistic achievements, and technological innovations that defined these remarkable societies.</p>
+                <a href="cultural-insights.html" class="card-link">Explore Culture</a>
+            </div>
+            
+            <div class="card" id="historical-figures">
+                <h3 class="card-title">Historical Figures</h3>
+                <p class="card-content">Meet the rulers, innovators, and visionaries whose decisions and achievements shaped the destiny of their civilizations.</p>
+                <a href="historical-figures.html" class="card-link">Meet the Legends</a>
+            </div>
+            
+            <div class="card" id="cultural-practices">
+                <h3 class="card-title">Cultural Practices</h3>
+                <p class="card-content">Experience the rituals, traditions, and daily customs that formed the fabric of everyday life in these vanished worlds.</p>
+                <a href="cultural-practices.html" class="card-link">Examine Traditions</a>
+            </div>
+            
+            <div class="card" id="decline">
+                <h3 class="card-title">Decline & Theories</h3>
+                <p class="card-content">Investigate the competing theories about what led mighty civilizations to collapse - from environmental catastrophes to warfare and internal strife.</p>
+                <a href="decline.html" class="card-link">Understand Collapse</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-container">
+            <h2>Why Study Lost Civilizations?</h2>
+            <div class="about-content">
+                <p>Throughout history, mighty civilizations have risen to extraordinary heights only to mysteriously collapse. These vanished societies left behind magnificent ruins, artifacts, and enduring questions about what led to their downfall.</p>
+                <br>
+                <p>Many factors contributed to these collapses, from environmental changes to political instability. Our research project aims to uncover the patterns that connect these lost worlds and provide insights into humanity's resilience in the face of challenges.</p>
+                <br>
+                <p>The study of lost civilizations is not just an academic pursuit—it's a window into our shared human experience and perhaps, a guide to our future.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Navigation</h3>
+                <ul class="footer-links">
+                    <li><a href="#timelines">Timelines</a></li>
+                    <li><a href="#mythology">Mythology</a></li>
+                    <li><a href="#cultural-insights">Cultural Insights</a></li>
+                    <li><a href="#historical-figures">Historical Figures</a></li>
+                    <li><a href="#cultural-practices">Cultural Practices</a></li>
+                    <li><a href="#decline">Decline & Theories</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Featured Civilizations</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Maya</a></li>
+                    <li><a href="#">Indus Valley</a></li>
+                    <li><a href="#">Easter Island</a></li>
+                    <li><a href="#">Mesopotamia</a></li>
+                    <li><a href="#">Ancient Egypt</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Research Papers</a></li>
+                    <li><a href="#">Archaeological Sites</a></li>
+                    <li><a href="#">Bibliography</a></li>
+                    <li><a href="#">Image Credits</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="#">About the Project</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Subscribe</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2025 Lost Civilizations Project | Designed for educational purposes</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            
+            // Close mobile menu when link is clicked
+            const navLinksEach = document.querySelectorAll('.nav-links a');
+            navLinksEach.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+            
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

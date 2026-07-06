@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural Insights | Lost Civilizations</title>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --navy: #1A1A2E;
+            --lavender: #8A7FB0;
+            --papyrus: #F5E9D9;
+            /* Civilization-specific colors */
+            --olmec-green: #3A5A40;
+            --indus-red: #9C2C2C;
+            --minoan-blue: #416788;
+            --khmer-orange: #E07A5F;
+            --nubian-sand: #C2B280;
+        }
+        
+        body {
+            font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+            margin: 0;
+            background-color: #0A081F;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Enhanced Header with Parallax */
+        header {
+            background: rgba(10,8,31,0.85);
+            padding: 8rem 2rem;
+            text-align: center;
+            border-bottom: 12px solid var(--gold);
+            position: relative;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: background 0.5s ease;
+        }
+        
+        /* Civilization-specific header backgrounds */
+        body.olmec header {
+            border-bottom-color: var(--olmec-green);
+        }
+        body.indus header {
+            border-bottom-color: var(--indus-red);
+        }
+        body.minoan header {
+            border-bottom-color: var(--minoan-blue);
+        }
+        body.khmer header {
+            border-bottom-color: var(--khmer-orange);
+        }
+        body.nubian header {
+            border-bottom-color: var(--nubian-sand);
+        }
+        
+        h1 {
+            color: var(--gold);
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+        }
+        
+        /* Civilization Selector */
+        .civilization-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 2rem;
+            background: rgba(26,26,46,0.9);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .civ-button {
+            padding: 1rem 2rem;
+            background: var(--navy);
+            color: white;
+            border: 2px solid var(--lavender);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .civ-button:hover, .civ-button.active {
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+        }
+        
+        /* Civilization-specific button accents */
+        .civ-button[data-civ="olmec"]:hover {
+            background: var(--olmec-green);
+        }
+        .civ-button[data-civ="indus"]:hover {
+            background: var(--indus-red);
+        }
+        .civ-button[data-civ="minoan"]:hover {
+            background: var(--minoan-blue);
+        }
+        .civ-button[data-civ="khmer"]:hover {
+            background: var(--khmer-orange);
+        }
+        .civ-button[data-civ="nubian"]:hover {
+            background: var(--nubian-sand);
+            color: #333;
+        }
+        
+        /* Cultural Categories */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            background: var(--navy);
+            padding: 1rem;
+            border-bottom: 1px solid var(--lavender);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .tab {
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover, .tab.active {
+            border-bottom: 3px solid var(--gold);
+            color: var(--gold);
+        }
+        
+        /* Content Display */
+        .content-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(26,26,46,0.8);
+            border: 1px solid var(--lavender);
+            border-radius: 10px;
+            min-height: 500px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .culture-card {
+            display: none;
+            animation: fadeIn 0.5s;
+            background: rgba(245,233,217,0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--gold);
+        }
+        
+        .culture-card.active {
+            display: block;
+        }
+        
+        .culture-card h3 {
+            color: var(--gold);
+            border-bottom: 1px dashed var(--lavender);
+            padding-bottom: 0.5rem;
+        }
+        
+        .artifact-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .artifact-card {
+            background: rgba(10,8,31,0.7);
+            padding: 1rem;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .artifact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .artifact-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 1px solid var(--lavender);
+        }
+        
+        /* Did You Know? Fact Box */
+        .fact-box {
+            background: rgba(212, 175, 55, 0.15);
+            border-left: 4px solid var(--gold);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .fact-box::before {
+            content: "Did You Know?";
+            display: block;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            header {
+                padding: 5rem 1rem;
+                background-attachment: scroll;
+                min-height: 40vh;
+            }
+            .civilization-selector { flex-direction: column; align-items: center; }
+            .category-tabs { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body class="olmec">
+    <header>
+        <h1>Cultural Insights</h1>
+        <p>Explore the traditions and daily life of lost civilizations</p>
+    </header>
+    
+    <div class="civilization-selector">
+        <button class="civ-button active" data-civ="olmec">Olmec</button>
+        <button class="civ-button" data-civ="indus">Indus Valley</button>
+        <button class="civ-button" data-civ="minoan">Minoan</button>
+        <button class="civ-button" data-civ="khmer">Khmer</button>
+        <button class="civ-button" data-civ="nubian">Nubian</button>
+    </div>
+    
+    <div class="category-tabs">
+        <div class="tab active" data-category="daily-life">Daily Life</div>
+        <div class="tab" data-category="religion">Religion</div>
+        <div class="tab" data-category="art">Art & Symbolism</div>
+        <div class="tab" data-category="technology">Technology</div>
+        <div class="tab" data-category="trade">Trade & Economy</div>
+    </div>
+    
+    <div class="content-container">
+        <!-- Olmec Content -->
+        <div class="culture-card active" data-civ="olmec" data-category="daily-life">
+            <h3>Olmec Daily Life (1500-400 BCE)</h3>
+            <p>The Olmec, often called the "Mother Culture" of Mesoamerica, established complex societies centered around ceremonial sites like La Venta and San Lorenzo. Their daily life revolved around:</p>
+            <ul>
+                <li><strong>Agriculture:</strong> Maize, beans, and squash cultivation using advanced irrigation</li>
+                <li><strong>Social Structure:</strong> Ruled by shaman-kings who mediated between spiritual and earthly realms</li>
+                <li><strong>Housing:</strong> Thatched roof homes on earthen platforms</li>
+                <li><strong>Crafts:</strong> Specialized artisans creating jade objects and ceramics</li>
+            </ul>
+            
+            <div class="fact-box">
+                <p>The Olmec created the first written language in the Americas, using glyphs that influenced later Maya writing systems.</p>
+            </div>
+            
+            <div class="artifact-gallery">
+                <div class="artifact-card">
+                    <img src="images\b2.jpeg" alt="Olmec figurine">
+                    
+                    <h4>Jade Figurine</h4>
+                    <p>Representing elite members of society</p>
+                </div>
+                <div class="artifact-card">
+                    <img src="images\Flux_Dev_A_intricately_decorated_ceramic_vessel_reminiscent_of_1.jpeg" alt="Olmec pottery">
+                    <h4>Ceramic Vessel</h4>
+                    <p>Used for ceremonial offerings</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="culture-card" data-civ="olmec" data-category="religion">
+            <h3>Olmec Spiritual Beliefs</h3>
+            <p>The Olmec religion was shamanic, with a focus on:</p>
+            <ul>
+                <li><strong>Were-Jaguar Deity:</strong> A supernatural hybrid of human and jaguar</li>
+                <li><strong>Cosmic Axis:</strong> Belief in a world tree connecting underworld, earth, and heavens</li>
+                <li><strong>Bloodletting Rituals:</strong> Performed by rulers using stingray spines</li>
+                <li><strong>Ballgame:</strong> Ritual sport with rubber balls representing cosmic battles</li>
+            </ul>
+            
+            <div class="fact-box">
+                <p>Olmec rulers performed bloodletting rituals to communicate with spirits, using stingray spines and jade perforators.</p>
+            </div>
+            
+            <div class="artifact-gallery">
+                <div class="artifact-card">
+                    <img src="images\Flux_Dev_A_vibrant_and_detailed_illustration_of_the_Olmec_Civi_0.jpeg" alt="Olmec altar">
+                    <h4>Ceremonial Altar</h4>
+                    <p>Depicting a ruler emerging from the underworld</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="culture-card" data-civ="olmec" data-category="art">
+            <h3>Olmec Art & Symbolism</h3>
+            <ul>
+                <li><strong>Colossal Heads:</strong> Basalt portraits of rulers weighing up to 40 tons</li>
+                <li><strong>Jade Work:</strong> Exquisite carvings of spiritual figures and masks</li>
+                <li><strong>Symbolic Motifs:</strong> Repeating patterns of maize, water, and jaguars</li>
+                <li><strong>Ceremonial Axes:</strong> Ritual objects shaped like were-jaguars</li>
+            </ul>
+        </div>
+        
+        <div class="culture-card" data-civ="olmec" data-category="technology">
+            <h3>Olmec Technology</h3>
+            <ul>
+                <li><strong>Hydraulic Systems:</strong> Advanced drainage and water storage</li>
+                <li><strong>Stone Working:</strong> Transporting 40-ton basalt blocks without wheels</li>
+                <li><strong>Rubber Processing:</strong> First to vulcanize rubber for balls and tools</li>
+                <li><strong>Astronomy:</strong> Early calendar systems and celestial observations</li>
+            </ul>
+        </div>
+        
+        <div class="culture-card" data-civ="olmec" data-category="trade">
+            <h3>Olmec Trade & Economy</h3>
+            <ul>
+                <li><strong>Jade Trade:</strong> Extensive networks importing jade from Guatemala</li>
+                <li><strong>Obsidian Routes:</strong> Networks for volcanic glass used in tools</li>
+                <li><strong>Ceramic Exchange:</strong> Highly decorated pottery traded widely</li>
+                <li><strong>Rubber Production:</strong> Processed latex for ritual balls and waterproofing</li>
+                <li><strong>Coastal Trade:</strong> Maritime routes along Gulf Coast</li>
+            </ul>
+            
+            <div class="fact-box">
+                <p>The Olmec traded rubber balls as far as Central Mexico, where rubber was not naturally available.</p>
+            </div>
+        </div>
+        
+        <!-- Indus Valley Content -->
+        <div class="culture-card" data-civ="indus" data-category="daily-life">
+            <h3>Indus Valley Daily Life (2600-1900 BCE)</h3>
+            <p>The Harappan civilization featured remarkably advanced urban living:</p>
+            <ul>
+                <li><strong>City Planning:</strong> Grid-pattern streets with advanced drainage systems</li>
+                <li><strong>Housing:</strong> Uniform brick homes with private bathrooms and wells</li>
+                <li><strong>Sanitation:</strong> World's first urban sanitation systems</li>
+                <li><strong>Crafts:</strong> Specialized workshops for bead-making, pottery, and metallurgy</li>
+            </ul>
+            
+            <div class="fact-box">
+                <p>Indus Valley cities had standardized brick sizes (4:2:1 ratio) across their entire civilization, showing remarkable uniformity.</p>
+            </div>
+            
+            <div class="artifact-gallery">
+                <div class="artifact-card">
+                    <img src="images\Flux_Dev_Aerial_view_of_the_ancient_Indus_Valley_city_of_Mohen_1.jpeg" alt="Indus Valley city">
+                    <h4>Mohenjo-Daro</h4>
+                    <p>One of the world's earliest major cities</p>
+                </div>
+                <div class="artifact-card">
+                    <img src="images\Flux_Dev__However_if_youd_like_a_modest_interpretation_with_hi_3.jpeg" alt="Dancing Girl">
+                    <h4>Dancing Girl</h4>
+                    <p>Bronze statuette from 2500 BCE</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="culture-card" data-civ="indus" data-category="religion">
+            <h3>Indus Valley Religion</h3>
+            <p>Though poorly understood, evidence suggests:</p>
+            <ul>
+                <li><strong>Proto-Shiva:</strong> Seal depicting a horned figure in yoga position</li>
+                <li><strong>Sacred Animals:</strong> Bull symbolism and ritual bathing</li>
+                <li><strong>Mother Goddess:</strong> Terracotta figurines suggesting fertility worship</li>
+                <li><strong>Fire Altars:</strong> Found at sites like Kalibangan suggesting fire rituals</li>
+            </ul>
+            
+            <div class="fact-box">
+                <p>The Great Bath at Mohenjo-Daro may have been used for ritual purification ceremonies, similar to later Hindu practices.</p>
+            </div>
+            
+            <div class="artifact-gallery">
+                <div class="artifact-card">
+                    <img src="images\Flux_Dev_A_intricately_carved_stone_seal_from_the_Indus_Valley_0.jpeg" alt="Indus Valley seal">
+                    <h4>Pashupati Seal</h4>
+                    <p>Possible depiction of proto-Shiva</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="culture-card" data-civ="indus" data-category="art">
+            <h3>Indus Valley Art & Symbolism</h3>
+            <ul>
+                <li><strong>Seals:</strong> Thousands of carved steatite seals with animal motifs</li>
+                <li><strong>Beadwork:</strong> Exquisite carnelian beads with etched designs</li>
+                <li><strong>Bronze Figures:</strong> Famous "Dancing Girl" statuette showing advanced metalwork</li>
+                <li><strong>Pottery:</strong> Painted ceramics with geometric and animal designs</li>
+            </ul>
+            
+            <div class="fact-box">
+                <p>Indus Valley artisans produced beads so precise they maintained a consistent diameter of 1mm across thousands of beads.</p>
+            </div>
+        </div>
+        
+        <div class="culture-card" data-civ="indus" data-category="technology">
+            <h3>Indus Valley Technology</h3>
+            <ul>
+                <li><strong>Standardized Weights:</strong> Precise measurement systems using binary and decimal ratios</li>
+                <li><strong>Water Management:</strong> Sophisticated drainage and well systems</li>
+                <li><strong>Metallurgy:</strong> Advanced bronze and copper working techniques</li>
+                <li><strong>Urban Engineering:</strong> Carefully planned cities with sewage systems</li>
+            </ul>
+        </div>
+        
+        <div class="culture-card" data-civ="indus" data-category="trade">
+            <h3>Indus Valley Trade & Economy</h3>
+            <ul>
+                <li><strong>Maritime Trade:</strong> With Mesopotamia and Persian Gulf regions</li>
+                <li><strong>Exported Goods:</strong> Cotton textiles, beads, timber, and luxury items</li>
+                <li><strong>Imported Materials:</strong> Gold, silver, lapis lazuli, and other precious stones</li>
+                <li><strong>Currency:</strong> Possibly used standardized weights for trade transactions</li>
+            </ul>
+            
+            <div class="fact-box">
+                <p>Indus Valley merchants traded as far as Mesopotamia, where Harappan seals have been found in Sumerian cities.</p>
+            </div>
+        </div>
+        
+        <!-- Minoan Content -->
+        <div class="culture-card" data-civ="minoan" data-category="daily-life">
+            <h3>Minoan Daily Life (2700-1100 BCE)</h3>
+            <ul>
+                <li><strong>Palace Centers:</strong> Knossos as administrative and religious hub</li>
+                <li><strong>Gender Equality:</strong> Women prominently depicted in frescoes and likely held high status</li>
+                <li><strong>Maritime Culture:</strong> Advanced shipbuilding and navigation</li>
+                <li><strong>Agriculture:</strong> Cultivation of olives, grapes, and grains</li>
+            </ul>
+            
+            <div class="fact-box">
+                <p>Minoan palaces had running water and flush toilets 1,000 years before Rome's famous aqueducts were built.</p>
+            </div>
+        </div>
+        
+        <div class="culture-card" data-civ="minoan" data-category="religion">
+            <h3>Minoan Religion</h3>
+            <ul>
+                <li><strong>Snake Goddess:</strong> Prominent female deity figures</li>
+                <li><strong>Bull Leaping:</strong> Dangerous ritual sport with religious significance</li>
+                <li><strong>Sacred Caves:</strong> Sites of worship and initiation</li>
+                <li><strong>Tree and Pillar Worship:</strong> Sacred groves and baetyl stones</li>
+            </ul>
+            
+            <div class="artifact-gallery">
+                <div class="artifact-card">
+                    <img src="images\Flux_Dev_A_regal_Minoan_Goddess_stands_majestically_adorned_wi_0.jpeg" alt="Minoan Snake Goddess">
+                    <h4>Snake Goddess</h4>
+                    <p>minoan goddess</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="culture-card" data-civ="minoan" data-category="art">
+            <h3>Minoan Art & Symbolism</h3>
+            <ul>
+                <li><strong>Frescoes:</strong> Vibrant wall paintings of nature scenes and rituals</li>
+                <li><strong>Marine Style:</strong> Pottery with octopus and sea life motifs</li>
+                <li><strong>Gold Work:</strong> Exquisite jewelry and ritual objects</li>
+                <li><strong>Bull Imagery:</strong> Recurring theme in art and artifacts</li>
+            </ul>
+        </div>
+        
+        <div class="culture-card" data-civ="minoan" data-category="technology">
+            <h3>Minoan Technology</h3>
+            <ul>
+                <li><strong>Architecture:</strong> Multi-story palaces with light wells and ventilation</li>
+                <li><strong>Water Systems:</strong> Advanced plumbing and drainage networks</li>
+                <li><strong>Shipbuilding:</strong> Oared galleys capable of long-distance trade</li>
+                <li><strong>Earthquake-resistant Design:</strong> Wooden reinforcements in stone walls</li>
+            </ul>
+        </div>
+        
+        <div class="culture-card" data-civ="minoan" data-category="trade">
+            <h3>Minoan Trade & Economy</h3>
+            <ul>
+                <li><strong>Mediterranean Network:</strong> Trade from Egypt to Sardinia</li>
+                <li><strong>Exported:</strong> Olive oil, wine, saffron, and pottery</li>
+                <li><strong>Imported:</strong> Ivory, gold, tin, and luxury goods</li>
+                <li><strong>Naval Power:</strong> Controlled sea routes in the Aegean</li>
+            </ul>
+        </div>
+        
+        <!-- Khmer Content -->
+        <div class="culture-card" data-civ="khmer" data-category="daily-life">
+            <h3>Khmer Daily Life (802-1431 CE)</h3>
+            <ul>
+                <li><strong>Temple Cities:</strong> Angkor as both religious and administrative center</li>
+                <li><strong>Water Management:</strong> Sophisticated irrigation for rice cultivation</li>
+                <li><strong>Social Hierarchy:</strong> Devaraja (god-king) at the apex of society</li>
+                <li><strong>Village Life:</strong> Stilt houses and community-based agriculture</li>
+            </ul>
+            
+            <div class="fact-box">
+                <p>Angkor was the largest pre-industrial city in the world, with an elaborate water management system covering 1,000 square km.</p>
+            </div>
+        </div>
+        
+        <div class="culture-card" data-civ="khmer" data-category="religion">
+            <h3>Khmer Religion</h3>
+            <ul>
+                <li><strong>Hindu-Buddhist Syncretism:</strong> Blend of Shaivism and Mahayana Buddhism</li>
+                <li><strong>Devaraja Cult:</strong> King as divine representative on earth</li>
+                <li><strong>Temple Mountains:</strong> Architectural representations of Mount Meru</li>
+                <li><strong>Ancestor Worship:</strong> Connection between living and deceased royalty</li>
+            </ul>
+            
+            <div class="artifact-gallery">
+                <div class="artifact-card">
+                    <img src="images\Flux_Dev_A_majestic_and_serene_depiction_of_Angkor_Wat_the_lar_0.jpeg" alt="Angkor Wat">
+                    <h4>Angkor Wat</h4>
+                    <p>Largest religious monument in the world</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="culture-card" data-civ="khmer" data-category="art">
+            <h3>Khmer Art & Symbolism</h3>
+            <ul>
+                <li><strong>Bas-Reliefs:</strong> Extensive narrative carvings at Angkor Wat</li>
+                <li><strong>Apsara Dancers:</strong> Celestial nymphs in temple carvings</li>
+                <li><strong>Naga Imagery:</strong> Sacred serpent motifs in architecture</li>
+                <li><strong>Bayon Style:</strong> Enigmatic smiling faces at Bayon temple</li>
+            </ul>
+        </div>
+        
+        <div class="culture-card" data-civ="khmer" data-category="technology">
+            <h3>Khmer Technology</h3>
+            <ul>
+                <li><strong>Hydraulic Engineering:</strong> Massive reservoirs (barays) and canals</li>
+                <li><strong>Sandstone Construction:</strong> Precision stone fitting without mortar</li>
+                <li><strong>Urban Planning:</strong> Grid layouts with sophisticated zoning</li>
+                <li><strong>Water Management:</strong> Complex irrigation for rice cultivation</li>
+            </ul>
+        </div>
+        
+        <div class="culture-card" data-civ="khmer" data-category="trade">
+            <h3>Khmer Trade & Economy</h3>
+            <ul>
+                <li><strong>Maritime Network:</strong> Extensive connections to China and India through ports like Oc Eo</li>
+                <li><strong>Exported Goods:</strong> 
+                    <ul>
+                        <li>Rice (surplus from sophisticated irrigation)</li>
+                        <li>Pepper, cardamom, and other spices</li>
+                        <li>Hardwoods like teak and ebony</li>
+                        <li>Elephant ivory and rhinoceros horn</li>
+                    </ul>
+                </li>
+                <li><strong>Imported Materials:</strong> 
+                    <ul>
+                        <li>Chinese silk and porcelain</li>
+                        <li>Indian cotton textiles</li>
+                        <li>Precious metals (gold and silver)</li>
+                        <li>Glass beads and gemstones</li>
+                    </ul>
+                </li>
+                <li><strong>Temple Economy:</strong> 
+                    <ul>
+                        <li>Religious institutions controlled land and resources</li>
+                        <li>Temples served as banks and storage facilities</li>
+                        <li>Monasteries managed agricultural production</li>
+                    </ul>
+                </li>
+                <li><strong>Currency System:</strong> Used gold, silver, and Chinese coins in trade</li>
+                <li><strong>Labor Organization:</strong> Corvée system for temple construction and maintenance</li>
+            </ul>
+            
+            <div class="artifact-gallery">
+                <div class="artifact-card">
+                    <img src="images\Flux_Dev_A_warm_golden_light_illuminates_a_collection_of_beaut_1.jpeg" alt="Khmer ceramics">
+                    <h4>Trade Ceramics</h4>
+                    <p>Khmer pottery found in maritime trade networks</p>
+                </div>
+                <div class="artifact-card">
+                    <img src="images\Flux_Dev_Intricately_crafted_Khmer_gold_artifacts_adorned_with_1.jpeg" alt="Khmer gold">
+                    <h4>Gold Artifacts</h4>
+                    <p>Luxury goods showing wealth from trade</p>
+                </div>
+            </div>
+            
+            <div class="fact-box">
+                <p>Angkor's temple inscriptions record detailed accounts of trade transactions, including prices for various commodities.</p>
+            </div>
+        </div>
+        
+        <!-- Nubian Content -->
+        <div class="culture-card" data-civ="nubian" data-category="daily-life">
+            <h3>Nubian Daily Life (2000 BCE-350 CE)</h3>
+            <ul>
+                <li><strong>Pyramid Builders:</strong> Smaller, steeper pyramids than Egyptian ones</li>
+                <li><strong>Iron Production:</strong> Early mastery of ironworking technology</li>
+                <li><strong>Trade Hub:</strong> Connection between sub-Saharan Africa and Mediterranean</li>
+                <li><strong>Agriculture:</strong> Cultivation along the Nile floodplains</li>
+            </ul>
+            
+            <div class="fact-box">
+                <p>Nubian archers were so feared that ancient Egyptians called Nubia "Ta-Seti" - Land of the Bow.</p>
+            </div>
+        </div>
+        
+        <div class="culture-card" data-civ="nubian" data-category="religion">
+            <h3>Nubian Religion</h3>
+            <ul>
+                <li><strong>Amun Worship:</strong> Adaptation of Egyptian god Amun</li>
+                <li><strong>Lion Gods:</strong> Apedemak as warrior deity</li>
+                <li><strong>Royal Burials:</strong> Elaborate tombs with rich grave goods</li>
+                <li><strong>Ancestor Cults:</strong> Veneration of royal ancestors</li>
+            </ul>
+        </div>
+        
+        <div class="culture-card" data-civ="nubian" data-category="art">
+            <h3>Nubian Art & Symbolism</h3>
+            <ul>
+                <li><strong>Pottery:</strong> Distinctive black-topped red ware</li>
+                <li><strong>Jewelry:</strong> Gol
+
+
+
+
+
+
+                    /* Civilization-specific header backgrounds */
+        body.olmec header {
+            background-image: url("C:/Users/otwo7/Desktop/LostCityArchive/images/jap62.png");
+            border-bottom: 12px solid var(--gold); /* Solid border instead of image */
+        }
+        body.indus header {
+            background-image: url("C:/Users/otwo7/Desktop/LostCityArchive/images/jap62.png");
+            border-bottom-color: var(--indus-red);
+        }
+        body.minoan header {
+            background-image: url('images/jap62.png');
+            border-bottom-color: var(--minoan-blue);
+        }
+        body.khmer header {
+            background-image: url('images/jap62.png');
+            border-bottom: 12px solid var(--gold); /* Solid border instead of image */
+        }
+        body.nubian header {
+            background-image: url('images/jap62.png');
+            
+            border-bottom: 12px solid var(--gold); /* Solid border instead of image */
+        }
+        
